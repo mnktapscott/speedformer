@@ -639,3 +639,41 @@ html.motion { scroll-snap-type: y proximity; }
 
 /* A hidden form must stay hidden (the status line inside it must not show after a successful sign-up) */
 [hidden] { display: none !important; }
+
+/* Every section fills the screen (taller content simply runs longer) */
+main > section:not(.hero) { min-height: calc(100svh - 81px); display: flex; flex-direction: column; justify-content: center; }
+main > section > .wrap { width: 100%; }
+.pure, .first-cut { justify-content: flex-start; }
+.pure .pure-body { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
+/* Grade A materials and the gallery in one section: the arrows and counter need to read on black */
+.material .carousel-btn { background: var(--sf-white); color: var(--sf-black); }
+.material .carousel-btn:hover { background: var(--sf-orange); color: var(--sf-black); }
+.material .carousel-count { color: var(--sf-light-grey); }
+.material .carousel .gallery .photo { background: var(--sf-black); }
+/* FAQ and footer together fill one screen, as two separate colour blocks */
+.end-screen { min-height: calc(100svh - 81px); display: flex; flex-direction: column; scroll-snap-align: start; }
+.end-screen > #faq { flex: 1 0 auto; }
+html.motion .end-screen { scroll-snap-align: start; }
+.end-screen #faq { padding-block: clamp(28px, 4.5vh, 52px); justify-content: center; }
+.end-screen #faq .stack { gap: 28px; }
+.end-screen .site-footer { padding-block: clamp(24px, 4vh, 40px); }
+.end-screen .footer-col { gap: 14px; }
+
+/* Library title is long: smaller so it fits on one line on a wide screen */
+#h-library { font-size: clamp(18px, 3.4vw, 46px); letter-spacing: .12em; }
+
+/* Grade A materials: the title sits over the top of the picture, in black, with the accent line under it */
+.material-hero { position: relative; }
+.material-title { position: absolute; left: clamp(20px, 3vw, 44px); top: clamp(18px, 3vw, 44px); z-index: 2; max-width: 70%; }
+.material-title .chapter-title { color: var(--sf-black); font-size: clamp(20px, 3.8vw, 52px); }
+.material-title .chapter { gap: 14px; }
+#h-library { font-size: clamp(16px, 2.15vw, 31px); letter-spacing: .1em; }
+
+/* Grade A materials: the picture runs edge to edge, like the studio photo, with the title over its top left */
+.material { padding-top: 0; justify-content: flex-start; }
+.material-hero { width: 100%; }
+.material-hero .photo-wide { margin: 0; clip-path: none !important; }
+.material-hero .photo-wide img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; display: block; }
+.material-title { left: 0; right: 0; top: 0; max-width: none; padding-top: clamp(20px, 3.5vw, 56px); }
+.material .stack { padding-top: clamp(32px, 4vw, 64px); }
+@media (max-width: 640px) { .material-hero .photo-wide img { aspect-ratio: 4 / 3; } }

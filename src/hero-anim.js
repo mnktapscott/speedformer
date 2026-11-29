@@ -38,6 +38,15 @@
       var pos = (i + .5) / n * (p.length - 1), a = Math.floor(pos), b = Math.min(p.length - 1, a + 1), t = pos - a;
       out.push(Math.max(geo.lw * 1.3, (p[a] * (1 - t) + p[b] * t) * geo.drawW));
     }
+    // a gentle smoothing so the line ignores tiny bumps in the source outline but still holds the form (two passes of a 5-point average)
+    for (var pass = 0; pass < 2; pass++) {
+      var sm = out.slice();
+      for (var m = 0; m < n; m++) {
+        var l2 = out[Math.max(0, m - 2)], l1 = out[Math.max(0, m - 1)], r1 = out[Math.min(n - 1, m + 1)], r2 = out[Math.min(n - 1, m + 2)];
+        sm[m] = (l2 + 4 * l1 + 6 * out[m] + 4 * r1 + r2) / 16;
+      }
+      out = sm;
+    }
     return out;
   }
 

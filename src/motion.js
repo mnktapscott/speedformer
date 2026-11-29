@@ -28,7 +28,7 @@
   var bar = document.createElement('div'); bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
 
   // Reveal on enter
-  $('.chapter, .lead, .block, .stat, .stat-label, .edition > *, .photo, .index-nav, .form, .site-footer .wrap > *').forEach(function (el) { el.setAttribute('data-reveal', ''); });
+  $('.chapter, .lead, .block, .stat, .stat-label, .edition > *, .photo, .index-nav, .form').forEach(function (el) { el.setAttribute('data-reveal', ''); });
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
     $('[data-reveal]').forEach(function (el, i) { el.style.setProperty('--d', ((i % 3) * 90) + 'ms'); io.observe(el); });
