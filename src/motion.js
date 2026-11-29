@@ -2,7 +2,7 @@
    Everything here is skipped for visitors who prefer reduced motion, and the page works without it. */
 (function () {
   var root = document.documentElement;
-  // Motion follows the visitor's device setting. A small footer button lets anyone switch it on or off (remembered on this device).
+  // Motion is on by default. A small footer button lets anyone switch it on or off (remembered on this device).
   // ?motion=on or ?motion=off sets it from a link.
   var pref = null, reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   try {
@@ -10,7 +10,7 @@
     if (q === 'on' || q === 'off') localStorage.setItem('sf-motion', q);
     pref = localStorage.getItem('sf-motion');
   } catch (e) {}
-  var enabled = pref === 'on' ? true : pref === 'off' ? false : !reduce;
+  var enabled = pref === 'off' ? false : true;   // motion is on for everyone by default; the footer button switches it off (and remembers)
   function addToggle() {
     var host = document.querySelector('.foot-links'); if (!host) return;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'motion-toggle';
