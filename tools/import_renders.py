@@ -32,6 +32,7 @@ SLOTS = {
     "detail-pins": ("MACRO-01", 1600, 1200, .5, .5, "A close view of aluminium pin tops forming the roofline of a car.", False),
     "detail-plate": ("PLATE-01", 1200, 1200, .5, .45, "The Speedformer nameplate.", False),
     "detail-pins-2": ("EDGE-01", 1600, 1000, .5, .5, "The rim of the block with the flush pins at the corner.", False),
+    "og": ("HERO-01", 1200, 630, .5, .5, "The Speedformer piece.", False),
     "family": ("FAMILY-01", 2400, 975, .5, 0.0, "All three sizes of the piece side by side: 1:24 compact, 1:18 display and 1:12 luxury, with a credit card for scale.", False),
     "piece-911": ("SCALE-18", 1200, 800, .5, .55, "The piece in the 1:18 display size, a Porsche 911, beside a credit card for scale.", False),
     "piece-enzo": ("SCALE-24", 1200, 800, .5, .55, "The piece in the 1:24 compact size, a Ferrari Enzo, beside a credit card for scale.", False),

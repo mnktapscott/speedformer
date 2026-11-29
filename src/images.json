@@ -154,5 +154,10 @@
     "w": 2400,
     "h": 975,
     "alt": "All three sizes of the piece side by side: 1:24 compact, 1:18 display and 1:12 luxury, with a credit card for scale."
+  },
+  "og": {
+    "w": 1200,
+    "h": 630,
+    "alt": "The Speedformer piece."
   }
 }

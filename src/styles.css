@@ -625,3 +625,14 @@ a.btn, a.btn:hover, a.btn:focus { text-decoration: none; }
 .first-below { padding-top: clamp(24px, 3vw, 40px); gap: 32px; }
 @media (max-width: 800px) { .first-hero-text { padding-block: 24px; } }
 .first-hero-text .wrap { width: 100%; }
+
+/* Word wall: edge to edge on any screen width */
+.wall-wrap { width: 100vw; margin-left: calc(50% - 50vw); margin-right: 0; }
+
+/* Sections lock into place as you scroll (when motion is on; the footer MOTION button turns it off) */
+html.motion { scroll-snap-type: y mandatory; }
+html.motion main > section, html.motion main > .marquee, html.motion .site-footer { scroll-snap-align: start; }
+/* Phones: gentle snapping only (tall sections such as How it works must scroll freely). Firm locking on larger screens. */
+html.motion { scroll-snap-type: y proximity; }
+@media (min-width: 801px) { html.motion { scroll-snap-type: y mandatory; } }
+.ico .dot { fill: #fff; stroke: none; }

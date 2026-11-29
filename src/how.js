@@ -165,7 +165,7 @@
   var SCENES = [scene1, scene2, scene4];   // scene3 (the firing order) is no longer used
 
   function size(cv) {
-    var w = Math.max(280, cv.clientWidth), dpr = Math.min(window.devicePixelRatio || 1, 2), S = w / LW;
+    var w = Math.max(280, cv.clientWidth), dpr = Math.min(window.devicePixelRatio || 1, innerWidth < 800 ? 1.5 : 2), S = w / LW;
     cv.width = Math.round(w * dpr); cv.height = Math.round(w * LH / LW * dpr);
     var c = cv.getContext('2d'); c.setTransform(dpr * S, 0, 0, dpr * S, 0, 0); return { c: c, S: S };
   }
@@ -186,38 +186,56 @@
     paint(); addEventListener('resize', paint);
   }
 
-  // ---- the animated version: all three panels sit side by side and play in order ------------------------
+  // ---- the animated version -----------------------------------------------------------------------------
+  // Wide screens: three panels side by side, played in order. Phones: the panels are stacked, so each one starts the moment it
+  // scrolls into view and plays on its own, so there is never an empty panel to scroll past.
+  var rev = 0;   // bumped when the fonts or the car outline arrive, so finished panels redraw once
   function animated() {
+    var stacked = window.matchMedia && matchMedia('(max-width: 800px)').matches;
     var panels = STEPS.map(function (s, i) {
       var fig = document.createElement('figure'); fig.className = 'how-frame';
       var cv = document.createElement('canvas'); cv.className = 'how-canvas'; cv.setAttribute('aria-hidden', 'true');
       var head = document.createElement('button'); head.type = 'button'; head.className = 'how-head';
-      head.innerHTML = '<span class="how-n">' + s.n + '</span> ' + s.name; head.setAttribute('aria-label', 'Replay from step ' + s.n + ': ' + s.name);
+      head.innerHTML = '<span class="how-n">' + s.n + '</span> ' + s.name; head.setAttribute('aria-label', 'Replay step ' + s.n + ': ' + s.name);
       head.addEventListener('click', function () { jump(i); });
       var cap = document.createElement('p'); cap.className = 'how-cap'; cap.textContent = s.cap;
       fig.appendChild(cv); fig.appendChild(head); fig.appendChild(cap); (slots[i] || host).appendChild(fig);
-      return { fig: fig, cv: cv, info: size(cv) };
+      return { fig: fig, cv: cv, info: size(cv), key: '', t: 0, vis: false, started: false };
     });
-    var starts = [], total = 0;
-    STEPS.forEach(function (s) { starts.push(total); total += s.dur; });
-    total += .6;   // a short beat at the end, then it fades and starts again
-    var T = 0, last = 0, paused = false, visible = false;
-    function jump(i) { T = starts[i] + .001; }
-    host.addEventListener('mouseenter', function () { paused = true; }); host.addEventListener('mouseleave', function () { paused = false; });
-    host.addEventListener('focusin', function () { paused = true; }); host.addEventListener('focusout', function () { paused = false; });
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !visible) T = 0; visible = v; }, { threshold: .25 }).observe(host); else visible = true;
-    addEventListener('resize', function () { panels.forEach(function (pn) { pn.info = size(pn.cv); }); });
+    function paintPanel(pn, i, p, fade) {   // only redraws when something changed
+      var k = p.toFixed(3) + '|' + fade.toFixed(2) + '|' + rev; if (k === pn.key) return; pn.key = k; draw(pn.cv, pn.info, i, p, fade);
+    }
+    var last = 0, paused = false, T = 0, starts = [], total = 0;
+    STEPS.forEach(function (s) { starts.push(total); total += s.dur; }); total += .6;
+    var jump = function (i) { if (stacked) { panels[i].t = 0; panels[i].vis = true; } else T = starts[i] + .001; };
+    addEventListener('resize', function () { panels.forEach(function (pn) { pn.info = size(pn.cv); pn.key = ''; }); });
+    var seqVisible = false;
+    if ('IntersectionObserver' in window) {
+      if (stacked) panels.forEach(function (pn) { new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !pn.vis) { pn.t = 0; pn.started = true; } pn.vis = v; }, { threshold: .1, rootMargin: '0px 0px 15% 0px' }).observe(pn.fig); });
+      else new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !seqVisible) T = 0; seqVisible = v; }, { threshold: .25 }).observe(host);
+    } else { seqVisible = true; panels.forEach(function (pn) { pn.vis = true; pn.started = true; }); }
+    if (!stacked) { host.addEventListener('mouseenter', function () { paused = true; }); host.addEventListener('mouseleave', function () { paused = false; }); host.addEventListener('focusin', function () { paused = true; }); host.addEventListener('focusout', function () { paused = false; }); }
+    panels.forEach(function (pn, i) { paintPanel(pn, i, 0, 1); });   // first paint straight away
     function loop(now) {
       requestAnimationFrame(loop);
       var dt = Math.min(.05, (now - last) / 1000); last = now;
-      if (!visible || document.hidden) return;
+      if (document.hidden) return;
+      if (stacked) {   // each panel plays once as it comes into view, a little faster than on a wide screen, then holds its last frame
+        panels.forEach(function (pn, i) {
+          if (pn.started && pn.vis && pn.t < STEPS[i].dur) pn.t += dt * 1.3;
+          if (pn.started) paintPanel(pn, i, Math.min(1, pn.t / STEPS[i].dur), 1);
+          pn.fig.classList.toggle('on', pn.vis && pn.t < STEPS[i].dur);
+        });
+        return;
+      }
+      if (!seqVisible) return;
       if (!paused) T = (T + dt) % total;
       var fade = clamp((total - T) / .5, 0, 1);
       panels.forEach(function (pn, i) {
         var tin = T - starts[i], on = tin >= 0 && tin < STEPS[i].dur;
         pn.fig.classList.toggle('on', on);
-        if (tin < 0) { pn.info.c.clearRect(0, 0, LW, LH); return; }   // not its turn yet
-        draw(pn.cv, pn.info, i, Math.min(1, tin / STEPS[i].dur), fade);   // finished panels hold their last frame
+        if (tin < 0) { if (pn.key !== 'blank|' + rev) { pn.key = 'blank|' + rev; pn.info.c.clearRect(0, 0, LW, LH); } return; }
+        paintPanel(pn, i, Math.min(1, tin / STEPS[i].dur), fade);
       });
     }
     requestAnimationFrame(function (n) { last = n; loop(n); });
@@ -227,7 +245,8 @@
     sec.classList.add('how-js');
     if (animate) animated(); else stills();
   }
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
-    return fetch('forms.json').then(function (r) { return r.json(); }).then(function (j) { form = j[0]; }).catch(function () {});
-  }).then(start);
+  // Start straight away. The car outline (for step 3) and the fonts arrive in the background and trigger a redraw.
+  start();
+  fetch('forms.json').then(function (r) { return r.json(); }).then(function (j) { form = j[0]; rev++; }).catch(function () {});
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { rev++; });
 })();

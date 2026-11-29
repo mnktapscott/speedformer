@@ -60,7 +60,7 @@ def main():
         "wall2": "".join("<span>PURE SPEED</span>%s<span>UNCUT</span>%s" % (AST, AST) for _ in range(8)),
         "bandLine": "<span>We don't stop at beautiful.</span><span>We chase the high.</span>",
         "bandTicker": "".join("<span>We don't stop at beautiful.</span>%s<span>We chase the high.</span>%s" % (AST, AST) for _ in range(6)),
-        "ver": ver, "sizes": sizes,
+        "ver": ver, "sizes": sizes, "siteUrl": cfg.get("siteUrl", "").rstrip("/"),
         "carStrip": strip, "cars": car_cards, "phoneGrid": phone, "instagramHref": esc(insta),
         "cspMeta": '<meta http-equiv="Content-Security-Policy" content="%s">' % csp,
         "marquee": marquee,
@@ -86,7 +86,9 @@ def main():
         if f.is_file(): shutil.copy(f, DIST / "images" / f.name)
     (DIST / ".nojekyll").write_text("")
     if cfg.get("customDomain"): (DIST / "CNAME").write_text(cfg["customDomain"] + "\n")
-    (DIST / "robots.txt").write_text("User-agent: *\nAllow: /\n")
+    site = cfg.get("siteUrl", "").rstrip("/")
+    (DIST / "robots.txt").write_text("User-agent: *\nAllow: /\n" + (("Sitemap: %s/sitemap.xml\n" % site) if site else ""))
+    if site: (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>%s/</loc></url></urlset>\n' % site)
     print("built", DIST)
 
 def check():

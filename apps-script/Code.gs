@@ -5,7 +5,7 @@
  */
 
 // ---- Settings: change these ----
-var SHEET_ID = 'PASTE_THE_ID_FROM_YOUR_SHEET_URL';
+var SHEET_ID = '';   // optional. Leave empty to only send emails. Add a Google Sheet's ID here later to also keep a list.
 var SHEET_TAB = 'Allocation requests';
 var BRAND = 'Speedformer';
 var SITE_URL = '';             // e.g. https://yourdomain.com. Leave empty until the domain is decided.
@@ -50,20 +50,21 @@ function doPost(e) {
     if (now - t < MIN_SUBMIT_MS) return json_({ ok: false, error: 'Please try again in a moment.' });
     if (Object.keys(fields).length) return json_({ ok: false, error: 'Please check the form.', fields: fields });
 
-    var ss = SpreadsheetApp.openById(SHEET_ID);
-    var sheet = ss.getSheetByName(SHEET_TAB) || ss.insertSheet(SHEET_TAB);
-    if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS);
-
-    var already = false;   // same email already on the sheet: keep the row, skip a second email
-    if (sheet.getLastRow() > 1) {
-      var emails = sheet.getRange(2, 3, sheet.getLastRow() - 1, 1).getValues();
-      for (var i = 0; i < emails.length; i++) if (String(emails[i][0]).toLowerCase() === email.toLowerCase()) { already = true; break; }
-    }
     var iso = new Date(now).toISOString();
-    sheet.appendRow([iso, name, email, country, CONSENT_VERSION, iso,
-      clean_(body.referrer, 300), clean_(body.utm_source, 100), clean_(body.utm_medium, 100), clean_(body.utm_campaign, 100), type, clean_(body.car, 60)]);
+    var ss = null, already = false;
+    if (SHEET_ID && SHEET_ID.indexOf('PASTE_') !== 0) {   // the sheet is optional: without it, you just get the emails
+      ss = SpreadsheetApp.openById(SHEET_ID);
+      var sheet = ss.getSheetByName(SHEET_TAB) || ss.insertSheet(SHEET_TAB);
+      if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS);
+      if (sheet.getLastRow() > 1) {   // same email already on the sheet: keep the row, skip a second thank-you
+        var emails = sheet.getRange(2, 3, sheet.getLastRow() - 1, 1).getValues();
+        for (var i = 0; i < emails.length; i++) if (String(emails[i][0]).toLowerCase() === email.toLowerCase()) { already = true; break; }
+      }
+      sheet.appendRow([iso, name, email, country, CONSENT_VERSION, iso,
+        clean_(body.referrer, 300), clean_(body.utm_source, 100), clean_(body.utm_medium, 100), clean_(body.utm_campaign, 100), type, clean_(body.car, 60)]);
+    }
 
-    try { notifyOwner_(type, name, email, country, clean_(body.car, 60), clean_(body.referrer, 300), [clean_(body.utm_source, 100), clean_(body.utm_medium, 100), clean_(body.utm_campaign, 100)], already, ss.getUrl(), iso); } catch (err) { console.error('owner email failed: ' + err); }
+    try { notifyOwner_(type, name, email, country, clean_(body.car, 60), clean_(body.referrer, 300), [clean_(body.utm_source, 100), clean_(body.utm_medium, 100), clean_(body.utm_campaign, 100)], already, ss ? ss.getUrl() : '', iso); } catch (err) { console.error('owner email failed: ' + err); }
     if (SEND_EMAILS && !already) { try { sendThanks_(type, name, email); } catch (err) { console.error('email failed: ' + err); } }
     return json_({ ok: true });
   } catch (err) {
@@ -89,7 +90,7 @@ function notifyOwner_(type, name, email, country, car, referrer, utm, already, s
     (utm[0] || utm[1] || utm[2]) ? 'Campaign: ' + utm.join(' / ') : '',
     already ? 'Note: this email address was already on the sheet.' : '',
     '',
-    'Sheet: ' + sheetUrl
+    sheetUrl ? 'Sheet: ' + sheetUrl : ''
   ].filter(function (l, i, a) { return l !== '' || (a[i - 1] !== '' && i > 0); });
   MailApp.sendEmail({ to: to, subject: 'Speedformer: ' + label + ' (' + email + ')', body: lines.join('\n'), replyTo: email, name: BRAND + ' website' });
 }
