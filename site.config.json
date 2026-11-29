@@ -3,7 +3,7 @@
     "siteUrl":  "https://speedformer.com",
     "customDomain":  "speedformer.com",
     "contactEmail":  "",
-    "formEndpoint":  "",
+    "formEndpoint":  "https://script.google.com/macros/s/AKfycbxswWY8ZCUlgGCrNWdOInjlSAWrpnrGi-Wvkg5DYZ4rdkOCGKhI1zxTVmQxo1cjXw9LaA/exec",
     "instagramUrl":  "https://www.instagram.com/speedformer/",
     "consentVersion":  "2026-11-29-v1",
     "consentText":  "I agree to be contacted about Speedformer. I can withdraw at any time.",
