@@ -45,7 +45,7 @@
       btn.disabled = true; say(status, 'Sending.');
       send({ type: 'allocation', name: f.name.value.trim(), email: f.email.value.trim(), country: f.country.value, website: f.website.value }).then(function (j) {
         btn.disabled = false;
-        if (j && j.ok) { joined = true; form.hidden = true; var s = document.getElementById('success'); s.hidden = false; s.focus(); return; }
+        if (j && j.ok) { joined = true; say(status, ''); form.hidden = true; var s = document.getElementById('success'); s.hidden = false; s.focus(); return; }
         if (j && j.fields) for (var k in j.fields) setErr(k, j.fields[k]);
         say(status, (j && j.error) || 'Something went wrong. Your details are still here. Please try again.');
       });
@@ -114,7 +114,7 @@
       say(ps, 'Sending.');
       send({ type: 'waitlist', email: email, website: pf.elements.website.value }).then(function (j) {
         if (j && j.ok) {
-          joined = true; pf.hidden = true;
+          joined = true; say(ps, ''); pf.hidden = true;
           document.getElementById('pop-h').textContent = 'THANK YOU.';
           document.getElementById('pop-text').textContent = 'We have your request. We will be in touch personally.';
         } else say(ps, (j && j.error) || 'Something went wrong. Please try again.');

@@ -636,3 +636,6 @@ html.motion main > section, html.motion main > .marquee, html.motion .site-foote
 html.motion { scroll-snap-type: y proximity; }
 @media (min-width: 801px) { html.motion { scroll-snap-type: y mandatory; } }
 .ico .dot { fill: #fff; stroke: none; }
+
+/* A hidden form must stay hidden (the status line inside it must not show after a successful sign-up) */
+[hidden] { display: none !important; }
