@@ -1,0 +1,13 @@
+dist/
+node_modules/
+dev-submissions.jsonl
+# big working files and scratch, not part of the site
+backup/
+lab/
+images/renders-placeholder/
+images/renders-final/
+images/_mask-preview.png
+# private working notes and brand pack, kept on this computer only
+CLAUDE.md
+brand/
+.claude/

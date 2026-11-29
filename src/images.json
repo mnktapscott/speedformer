@@ -1,0 +1,158 @@
+{
+  "hero": {
+    "w": 1600,
+    "h": 2000,
+    "alt": "The Speedformer piece: a Porsche 911 form drawn by raised aluminium pins on a black block, lit low from the side.",
+    "eager": true
+  },
+  "material": {
+    "w": 2400,
+    "h": 1050,
+    "alt": "A close view of machined aluminium pin tops rising in a curve, in soft focus."
+  },
+  "obsession": {
+    "w": 2400,
+    "h": 1050,
+    "alt": "A close view of aluminium pin tops along a roofline."
+  },
+  "gallery-1": {
+    "w": 1200,
+    "h": 800,
+    "alt": "The Speedformer piece, three-quarter view: a Porsche 911 form in raised aluminium pins."
+  },
+  "gallery-2": {
+    "w": 1200,
+    "h": 800,
+    "alt": "Side view: the tips of the pins draw the profile of a Porsche 911."
+  },
+  "gallery-3": {
+    "w": 1200,
+    "h": 800,
+    "alt": "The 1:18 display size beside a credit card for scale."
+  },
+  "gallery-4": {
+    "w": 1200,
+    "h": 800,
+    "alt": "The gear-knob tool and graduated rod beside the block."
+  },
+  "gallery-5": {
+    "w": 1200,
+    "h": 800,
+    "alt": "The rounded edge, the rim and the nameplate."
+  },
+  "gallery-6": {
+    "w": 1200,
+    "h": 800,
+    "alt": "All three sizes together, 1:24, 1:18 and 1:12, with a credit card for scale."
+  },
+  "gallery-7": {
+    "w": 1200,
+    "h": 800,
+    "alt": "Pin tops along the roofline, close up."
+  },
+  "gallery-8": {
+    "w": 1200,
+    "h": 800,
+    "alt": "The 1:24 compact size, a Ferrari Enzo, beside a credit card."
+  },
+  "gallery-9": {
+    "w": 1200,
+    "h": 800,
+    "alt": "The Speedformer nameplate with its edition number."
+  },
+  "gallery-10": {
+    "w": 1200,
+    "h": 800,
+    "alt": "A plan view of the car in pin tops, from directly above."
+  },
+  "gallery-11": {
+    "w": 1200,
+    "h": 800,
+    "alt": "The 1:12 luxury size, a Shelby Cobra, beside a credit card."
+  },
+  "gallery-12": {
+    "w": 1200,
+    "h": 800,
+    "alt": "The gear-knob tool standing in its corner of the block."
+  },
+  "photo-911": {
+    "w": 1200,
+    "h": 800,
+    "alt": "A Porsche 911."
+  },
+  "photo-enzo": {
+    "w": 1200,
+    "h": 800,
+    "alt": "A Ferrari Enzo."
+  },
+  "photo-gt40": {
+    "w": 1200,
+    "h": 800,
+    "alt": "A Ford GT40 Mk II."
+  },
+  "plate": {
+    "w": 1200,
+    "h": 1500,
+    "alt": "The Speedformer nameplate on the side of the black block, with its edition number."
+  },
+  "detail-pins": {
+    "w": 1600,
+    "h": 1200,
+    "alt": "A close view of aluminium pin tops forming the roofline of a car."
+  },
+  "detail-tool": {
+    "w": 1600,
+    "h": 1200,
+    "alt": "The aluminium gear-knob tool and its graduated rod, resting beside the block."
+  },
+  "detail-wood": {
+    "w": 1600,
+    "h": 1200,
+    "alt": "The rounded edge of the block, its rim, the flush pins at the corner and the nameplate."
+  },
+  "detail-plate": {
+    "w": 1200,
+    "h": 1200,
+    "alt": "The Speedformer nameplate."
+  },
+  "detail-pins-2": {
+    "w": 1600,
+    "h": 1000,
+    "alt": "The rim of the block with the flush pins at the corner."
+  },
+  "speedform-studio": {
+    "w": 1600,
+    "h": 1200,
+    "alt": "A designer shaping a full-size clay model of a sports car in a studio, in black and white."
+  },
+  "wall-car": {
+    "w": 774,
+    "h": 1032,
+    "alt": "A dark Ferrari Enzo on a coast road at dusk."
+  },
+  "product": {
+    "w": 1024,
+    "h": 576,
+    "alt": "The Speedformer piece on white: a car form in raised aluminium pins on a black block with a nameplate."
+  },
+  "piece-911": {
+    "w": 1200,
+    "h": 800,
+    "alt": "The piece in the 1:18 display size, a Porsche 911, beside a credit card for scale."
+  },
+  "piece-enzo": {
+    "w": 1200,
+    "h": 800,
+    "alt": "The piece in the 1:24 compact size, a Ferrari Enzo, beside a credit card for scale."
+  },
+  "piece-cobra": {
+    "w": 1200,
+    "h": 800,
+    "alt": "The piece in the 1:12 luxury size, a Shelby Cobra, beside a credit card for scale."
+  },
+  "family": {
+    "w": 2400,
+    "h": 975,
+    "alt": "All three sizes of the piece side by side: 1:24 compact, 1:18 display and 1:12 luxury, with a credit card for scale."
+  }
+}

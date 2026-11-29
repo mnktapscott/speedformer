@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Static build for the Speedformer site. Python 3 standard library only.
+
+    python build.py            # writes ./dist
+    python build.py --check    # build, then smoke-check the output
+
+All links in the page are relative, so it works at a domain root or under a GitHub Pages repo path.
+"""
+import html, json, re, shutil, sys
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+DIST = ROOT / "dist"
+cfg = json.loads((ROOT / "site.config.json").read_text(encoding="utf-8"))
+countries = json.loads((ROOT / "src/countries.json").read_text(encoding="utf-8"))
+esc = html.escape
+
+images = json.loads((ROOT / "src/images.json").read_text(encoding="utf-8"))
+
+def picture(name):
+    """<picture> with WebP and JPEG from images/. Falls back to a labelled neutral panel if the image does not exist yet."""
+    s = images[name]
+    d = ROOT / "images"
+    if not (d / (name + ".jpg")).exists():
+        return '<div class="slot slot-light" role="img" aria-label="Image to come"><span class="slot-label">[IMAGE: %s]</span></div>' % name.upper()
+    src = ""
+    if (d / (name + ".webp")).exists(): src = '<source type="image/webp" srcset="images/%s.webp">' % name
+    load = 'loading="eager" fetchpriority="high"' if s.get("eager") else 'loading="lazy" decoding="async"'
+    return '<picture>%s<img src="images/%s.jpg" width="%d" height="%d" alt="%s" %s></picture>' % (src, name, s["w"], s["h"], esc(s["alt"], quote=True), load)
+
+def render(tpl, ctx):
+    tpl = re.sub(r"\{\{pic:([\w-]+)\}\}", lambda m: picture(m.group(1)), tpl)
+    return re.sub(r"\{\{(\w+)\}\}", lambda m: str(ctx[m.group(1)]) if m.group(1) in ctx else m.group(0), tpl)
+
+LEGAL = [("privacy", "PRIVACY POLICY"), ("cookies", "COOKIE POLICY"), ("terms", "TERMS OF USE"), ("accessibility", "ACCESSIBILITY")]   # separate pages, from src/legal/*.html
+
+def main():
+    DIST.mkdir(exist_ok=True)
+    for old in DIST.iterdir(): shutil.rmtree(old) if old.is_dir() else old.unlink()   # clear contents, keep the folder (a preview server may be using it)
+    for d in ("assets", "fonts", "tokens", "images") + tuple(s for s, _ in LEGAL): (DIST / d).mkdir(parents=True)
+    connect = "'self' https://script.google.com https://script.googleusercontent.com" if cfg.get("formEndpoint") else "'self'"
+    csp = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src %s; "
+           "base-uri 'none'; form-action 'self'; upgrade-insecure-requests" % connect)
+    marquee = "".join("<span>PURE SPEED · UNCUT · NO COMEDOWN ·</span>" for _ in range(8))   # eight copies: two identical halves for a seamless loop
+    cars = json.loads((ROOT / "src/cars.json").read_text(encoding="utf-8"))
+    car_cards = "\n".join(
+        '      <li class="car"><figure class="car-photo">%s</figure><div class="car-body"><h3>%s</h3><a class="btn btn-small" href="#collect" data-popup>GET THE FIRING ORDER</a></div></li>'
+        % (picture("photo-" + c["id"]), esc(c["name"])) for c in cars)
+    strip = "".join('<figure>%s<figcaption>%s</figcaption></figure>' % (picture("photo-" + c["id"]), esc(c["name"])) for c in cars * 3)
+    phone_names = ["piece-911", "gallery-1", "piece-enzo", "gallery-2", "piece-cobra", "gallery-3", "gallery-4", "piece-911", "gallery-5", "gallery-6", "piece-enzo", "piece-cobra"]
+    phone = "".join("<div>%s</div>" % picture(n) for n in phone_names)
+    insta = cfg.get("instagramUrl") or "#concours"
+    import hashlib   # cache-busting version for css/js so browsers always load the latest
+    ver = hashlib.md5(b''.join((ROOT / 'src' / f).read_bytes() for f in ('styles.css', 'app.js', 'motion.js', 'hero-anim.js', 'how.js'))).hexdigest()[:8]
+    AST = '<svg class="ast" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><rect x="40" y="2" width="20" height="96"/><rect x="40" y="2" width="20" height="96" transform="rotate(60 50 50)"/><rect x="40" y="2" width="20" height="96" transform="rotate(120 50 50)"/></g></svg>'
+    wall = "".join("<span>FORM</span>%s<span>OBSESSION</span>%s" % (AST, AST) for _ in range(8))   # two identical halves loop seamlessly
+    sizes = '<ul class="sizes">' + "".join('<li><p class="size-scale">%s</p><p class="size-dims">%s</p><p class="size-price">%s</p></li>' % (esc(z["scale"]), esc(z["dims"]), esc(z["price"])) for z in cfg.get("sizes", [])) + '</ul>'
+    ctx = {
+        "wall": wall,
+        "wall2": "".join("<span>PURE SPEED</span>%s<span>UNCUT</span>%s" % (AST, AST) for _ in range(8)),
+        "bandLine": "<span>We don't stop at beautiful.</span><span>We chase the high.</span>",
+        "bandTicker": "".join("<span>We don't stop at beautiful.</span>%s<span>We chase the high.</span>%s" % (AST, AST) for _ in range(6)),
+        "ver": ver, "sizes": sizes,
+        "carStrip": strip, "cars": car_cards, "phoneGrid": phone, "instagramHref": esc(insta),
+        "cspMeta": '<meta http-equiv="Content-Security-Policy" content="%s">' % csp,
+        "marquee": marquee,
+        "marquee2": "".join("<span>PURE SPEED. UNCUT. ·</span>" for _ in range(8)),
+        "countryOptions": "".join("<option>%s</option>" % esc(c) for c in countries),
+        "consentText": esc(cfg["consentText"]),
+        "clientConfig": json.dumps({"formEndpoint": cfg.get("formEndpoint", ""), "consentVersion": cfg["consentVersion"]}).replace("</", "<\\/"),
+    }
+    ig = '<svg class="ig" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>'
+    ctx["footLinks"] = '<a class="foot-ig" href="%s" target="_blank" rel="noopener" aria-label="Speedformer on Instagram">%s<span>INSTAGRAM</span></a>' % (esc(insta), ig) + "".join('<a href="%s/">%s</a>' % (s, t) for s, t in LEGAL)
+    (DIST / "index.html").write_text(render((ROOT / "src/index.template.html").read_text(encoding="utf-8"), ctx), encoding="utf-8")
+    shell = (ROOT / "src/legal.template.html").read_text(encoding="utf-8")
+    for slug, title in LEGAL:   # privacy, cookie, terms and accessibility pages
+        body = (ROOT / "src/legal" / (slug + ".html")).read_text(encoding="utf-8")
+        nav = '<a href="../">BACK TO SPEEDFORMER</a>' + "".join('<a href="../%s/">%s</a>' % (s, t) for s, t in LEGAL)
+        page = render(shell, dict(ctx, title=title.title(), h1=title, body=body, legalNav=nav))
+        (DIST / slug / "index.html").write_text(page, encoding="utf-8")
+    for f in ("styles.css", "app.js", "motion.js", "hero-anim.js", "how.js", "forms.json", "favicon.svg"): shutil.copy(ROOT / "src" / f, DIST / f)
+    for f in (ROOT / "fonts").glob("*"): shutil.copy(f, DIST / "fonts" / f.name)
+    shutil.copy(ROOT / "tokens" / "28-11-2026-speedformer-tokens.css", DIST / "tokens" / "speedformer-tokens.css")
+    for f in (ROOT / "assets").glob("*.svg"): shutil.copy(f, DIST / "assets" / f.name)
+    for f in (ROOT / "images").glob("*"):   # files only; subfolders (such as renders-placeholder) are not part of the site
+        if f.is_file(): shutil.copy(f, DIST / "images" / f.name)
+    (DIST / ".nojekyll").write_text("")
+    if cfg.get("customDomain"): (DIST / "CNAME").write_text(cfg["customDomain"] + "\n")
+    (DIST / "robots.txt").write_text("User-agent: *\nAllow: /\n")
+    print("built", DIST)
+
+def check():
+    errs = []
+    for p in ("index.html", "privacy/index.html", "cookies/index.html", "terms/index.html", "accessibility/index.html", "styles.css", "app.js", "motion.js", "tokens/speedformer-tokens.css", "fonts/fonts.css",
+              "assets/speedformer-wordmark-white.svg", "fonts/lexend-giga-variable.woff2"):
+        if not (DIST / p).exists(): errs.append("missing " + p)
+    page = (DIST / "index.html").read_text(encoding="utf-8")
+    if page.count("<h1") != 1: errs.append("expected one h1")
+    if re.findall(r"\{\{[^}]*\}\}", page): errs.append("unreplaced placeholders")
+    for need in ("250", "PURE SPEED. UNCUT.", "REQUEST AN ALLOCATION", 'id="collect-form"', "GET THE FIRING ORDER", "GRADE A MATERIALS", "DISCREET DELIVERY"):
+        if need not in page: errs.append("page lacks " + need)
+    for bad in ("gradient(", " style=", "<script>"):
+        if bad in page or bad in (DIST / "styles.css").read_text(encoding="utf-8"): errs.append("forbidden: " + bad)
+    for m in re.finditer(r'(?:src|href)="([^"#:]+)"', page):
+        u = m.group(1).split("?")[0]
+        if not u.startswith(("http", "mailto")) and not (DIST / u).exists() and not (DIST / u / "index.html").exists(): errs.append("broken link " + u)
+    for w in ("desk", "office", "toy", "gadget", "fidget", "novelty", "elevate", "unleash", "revolutionary"):
+        if re.search(r"\b%s\b" % w, re.sub(r"<[^>]+>", " ", page), re.I): errs.append("banned word: " + w)
+    if errs: print("CHECK FAILED:\n  " + "\n  ".join(errs)); sys.exit(1)
+    print("check ok")
+
+if __name__ == "__main__":
+    main()
+    if "--check" in sys.argv: check()

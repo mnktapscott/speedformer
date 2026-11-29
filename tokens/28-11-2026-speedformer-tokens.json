@@ -1,0 +1,30 @@
+{
+  "colour": {
+    "black": "#111111",
+    "ink": "#0B0B0B",
+    "white": "#FFFFFF",
+    "orange": "#FF5A1F",
+    "graphite": "#555555",
+    "lightGrey": "#A8A8A8",
+    "lineDark": "#2A2A2A",
+    "lineLight": "#DADADA",
+    "textOnDark": "#F2F2F2"
+  },
+  "font": {
+    "display": "Lexend Giga",
+    "body": "Lexend",
+    "mono": "IBM Plex Mono",
+    "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Lexend+Giga:wght@400;500&family=Lexend:wght@300;400&family=IBM+Plex+Mono:wght@400;600&display=swap"
+  },
+  "layout": {
+    "maxWidth": "1440px",
+    "gutter": "clamp(20px, 5vw, 72px)",
+    "sectionPadding": "clamp(64px, 9vw, 140px)"
+  },
+  "rules": {
+    "flatColoursOnly": true,
+    "orangeTextOnWhite": false,
+    "textOnOrange": "#111111",
+    "logoColours": ["#111111", "#FFFFFF"]
+  }
+}

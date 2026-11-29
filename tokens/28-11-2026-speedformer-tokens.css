@@ -1,0 +1,36 @@
+/* Speedformer design tokens. Flat colours only: no gradients, no metallic effects. */
+:root {
+  /* Colour */
+  --sf-black: #111111;        /* primary: logo, type, dark sections */
+  --sf-ink: #0B0B0B;          /* page background on dark sections */
+  --sf-white: #FFFFFF;        /* primary: logo, type, light sections */
+  --sf-orange: #FF5A1F;       /* signature accent only */
+  --sf-graphite: #555555;     /* secondary text on white */
+  --sf-light-grey: #A8A8A8;   /* secondary text on black */
+  --sf-line-dark: #2A2A2A;    /* rules on black */
+  --sf-line-light: #DADADA;   /* rules on white */
+  --sf-text-on-dark: #F2F2F2;
+
+  /* Type */
+  --sf-font-display: "Lexend Giga", sans-serif; /* headlines, strap line, chapter titles, nav */
+  --sf-font-body: "Lexend", sans-serif;         /* body copy, weight 300 to 400 */
+  --sf-font-mono: "IBM Plex Mono", monospace;   /* spec details and edition numbers */
+
+  --sf-size-chapter: clamp(40px, 7vw, 104px);
+  --sf-size-statement: clamp(28px, 4.4vw, 64px);
+  --sf-size-lead: clamp(24px, 3vw, 40px);
+  --sf-size-sub: clamp(22px, 2.4vw, 32px);
+  --sf-size-body: 18px;
+  --sf-size-label: 12px;
+
+  --sf-track-display: 0.08em;
+  --sf-track-strap: 0.6em;
+  --sf-track-nav: 0.3em;
+
+  /* Layout */
+  --sf-max-width: 1440px;
+  --sf-gutter: clamp(20px, 5vw, 72px);
+  --sf-section-pad: clamp(64px, 9vw, 140px);
+  --sf-accent-bar-width: 96px;
+  --sf-accent-bar-height: 4px;
+}
