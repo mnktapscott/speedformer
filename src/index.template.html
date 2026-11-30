@@ -14,6 +14,7 @@
 <meta property="og:image" content="{{siteUrl}}/images/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{{siteUrl}}/">
+{{heroPreload}}
 <link rel="preload" href="forms.json" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="hero-profile.json" as="fetch" crossorigin="anonymous">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -28,19 +29,20 @@
 <header class="site-header">
   <div class="wrap header-row">
     <a class="header-logo" href="#top" aria-label="Speedformer home"><img src="assets/speedformer-logo-white-on-black.svg" width="1640" height="300" alt="Speedformer"></a>
-    <nav class="nav" aria-label="Main"><a class="nav-cta" href="#collect" data-popup>SCORE YOURS</a></nav>
+    <nav class="nav" aria-label="Main"><a class="nav-cta" href="#collect" data-popup>BE ONE OF 250</a></nav>
   </div>
 </header>
 
 <main id="main">
 
 <section class="hero sec-black" aria-label="Speedformer">
-  <figure class="hero-img">{{pic:hero-art}}<span class="hero-bright" aria-hidden="true">{{pic:hero-art}}</span><canvas id="hero-canvas" aria-hidden="true"></canvas><svg class="sr" width="0" height="0" aria-hidden="true" focusable="false"><filter id="hero-dim" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0 .17 .263 .308 .352 .396"/><feFuncG type="table" tableValues="0 .17 .263 .308 .352 .396"/><feFuncB type="table" tableValues="0 .17 .263 .308 .352 .396"/></feComponentTransfer></filter></svg></figure>
+  <figure class="hero-img">{{pic:hero-art}}<span class="hero-bright" aria-hidden="true">{{pic:hero-art}}</span><canvas id="hero-canvas" aria-hidden="true"></canvas><svg class="sr" width="0" height="0" aria-hidden="true" focusable="false"><filter id="hero-lift" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="table" tableValues="0.0431 0.0431 0.0431 0.0431 0.0431 0.0431 0.0431 0.0431 0.0825 0.1219 0.1613 0.2006 0.2400 0.2600 0.2800 0.3000 0.3200 0.3400 0.3600 0.3800 0.4000 0.4200 0.4400 0.4600 0.4800 0.5000 0.5200 0.5400 0.5600 0.5800 0.6000 0.6200 0.6400 0.6600 0.6800 0.7000 0.7200 0.7400 0.7600 0.7800 0.8000 0.8200 0.8400 0.8600 0.8800 0.9000 0.9200 0.9400 0.9600 0.9800 1.0000"/><feFuncG type="table" tableValues="0.0431 0.0431 0.0431 0.0431 0.0431 0.0431 0.0431 0.0431 0.0825 0.1219 0.1613 0.2006 0.2400 0.2600 0.2800 0.3000 0.3200 0.3400 0.3600 0.3800 0.4000 0.4200 0.4400 0.4600 0.4800 0.5000 0.5200 0.5400 0.5600 0.5800 0.6000 0.6200 0.6400 0.6600 0.6800 0.7000 0.7200 0.7400 0.7600 0.7800 0.8000 0.8200 0.8400 0.8600 0.8800 0.9000 0.9200 0.9400 0.9600 0.9800 1.0000"/><feFuncB type="table" tableValues="0.0431 0.0431 0.0431 0.0431 0.0431 0.0431 0.0431 0.0431 0.0825 0.1219 0.1613 0.2006 0.2400 0.2600 0.2800 0.3000 0.3200 0.3400 0.3600 0.3800 0.4000 0.4200 0.4400 0.4600 0.4800 0.5000 0.5200 0.5400 0.5600 0.5800 0.6000 0.6200 0.6400 0.6600 0.6800 0.7000 0.7200 0.7400 0.7600 0.7800 0.8000 0.8200 0.8400 0.8600 0.8800 0.9000 0.9200 0.9400 0.9600 0.9800 1.0000"/></feComponentTransfer></filter><filter id="hero-dim" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.0431 0.0431 0.0431 0.0431 0.0431 0.0431 0.0431 0.0431 0.0648 0.0865 0.1081 0.1298 0.1515 0.1732 0.1948 0.2165 0.2258 0.2351 0.2444 0.2537 0.2630 0.2675 0.2720 0.2765 0.2810 0.2855 0.2900 0.2945 0.2990 0.3035 0.3080 0.3124 0.3168 0.3212 0.3256 0.3300 0.3344 0.3388 0.3432 0.3476 0.3520 0.3564 0.3608 0.3652 0.3696 0.3740 0.3784 0.3828 0.3872 0.3916 0.3960"/><feFuncG type="table" tableValues="0.0431 0.0431 0.0431 0.0431 0.0431 0.0431 0.0431 0.0431 0.0648 0.0865 0.1081 0.1298 0.1515 0.1732 0.1948 0.2165 0.2258 0.2351 0.2444 0.2537 0.2630 0.2675 0.2720 0.2765 0.2810 0.2855 0.2900 0.2945 0.2990 0.3035 0.3080 0.3124 0.3168 0.3212 0.3256 0.3300 0.3344 0.3388 0.3432 0.3476 0.3520 0.3564 0.3608 0.3652 0.3696 0.3740 0.3784 0.3828 0.3872 0.3916 0.3960"/><feFuncB type="table" tableValues="0.0431 0.0431 0.0431 0.0431 0.0431 0.0431 0.0431 0.0431 0.0648 0.0865 0.1081 0.1298 0.1515 0.1732 0.1948 0.2165 0.2258 0.2351 0.2444 0.2537 0.2630 0.2675 0.2720 0.2765 0.2810 0.2855 0.2900 0.2945 0.2990 0.3035 0.3080 0.3124 0.3168 0.3212 0.3256 0.3300 0.3344 0.3388 0.3432 0.3476 0.3520 0.3564 0.3608 0.3652 0.3696 0.3740 0.3784 0.3828 0.3872 0.3916 0.3960"/></feComponentTransfer></filter></svg></figure>
   <h1 class="hero-logo"><img src="assets/speedformer-logo-white-on-black.svg" width="1640" height="300" alt="Speedformer"></h1>
   <p class="strap">PURE SPEED. UNCUT.</p>
+  <span class="hero-cue" aria-hidden="true"><i></i>SCROLL</span>
   <div class="hero-cta">
-    <a class="btn" href="#collect" data-popup>SCORE YOURS</a>
-    <p class="hero-note"><span>1ST EDITION. ONLY 250 WORLDWIDE.</span><span>FREE TO RESERVE.</span></p>
+    <a class="btn" href="#collect" data-popup>BE ONE OF 250</a>
+    <p class="hero-note"><span>FIRST EDITION. ONLY 250 WORLDWIDE.</span><span>FREE TO RESERVE</span></p>
   </div>
 </section>
 
@@ -49,36 +51,37 @@
     <h2 id="h-form" class="sr">Form and obsession</h2>
     <div class="wall-wrap">
       <div class="wall" aria-hidden="true">
-        <div class="wall-row">{{wall}}</div>
-        <div class="wall-row wall-row-b">{{wall2}}</div>
-        <div class="wall-row wall-row-c">{{wall}}</div>
+        <div class="wall-row">{{wallA}}</div>
+        <div class="wall-row wall-row-b">{{wallB}}</div>
+        <div class="wall-row wall-row-c">{{wallC}}</div>
       </div>
     </div>
-    <span class="bar" aria-hidden="true"></span>
     <div class="intro-split">
       <figure class="intro-piece">{{pic:product}}</figure>
       <div class="intro-lines">
-        <p class="lead">Before the engine.</p>
-        <p class="lead">Before the badge.</p>
-        <p class="lead">Every great car began as a line.</p>
-        <hr class="sep" aria-hidden="true">
-        <p class="lead lead-accent">We're addicted to beautiful lines.</p>
+        <p class="lead l1">Before the badge.</p>
+        <p class="lead l2">Before the engine.</p>
+        <p class="lead lead-accent l3">There was a line.</p>
+        <p class="lead l4">Seriously addictive.</p>
+      </div>
+    </div>
+    <div class="wall-wrap wall-wrap-after">
+      <div class="wall" aria-hidden="true">
+        <div class="wall-row wall-row-b">{{wallD}}</div>
       </div>
     </div>
   </div>
 </section>
 <section class="sec sec-black pure" id="speedform" aria-labelledby="h-speedform">
-  <div class="wrap stack">
-    <div class="chapter"><div class="chapter-head"><h2 id="h-speedform" class="chapter-title">PURE SPEEDFORM</h2></div><span class="bar" aria-hidden="true"></span></div>
-  </div>
   <div class="pure-body">
-    <figure class="pure-img" aria-hidden="true">{{pic:speedform-studio}}</figure>
+    <figure class="pure-img" aria-hidden="true">{{pic:speedform-designer}}</figure>
     <div class="wrap stack pure-text">
-      <p class="lead lead-muted">The beautiful, sculptural representation of a car in its purest form, exactly as its designer sees it. Uncut.</p>
+      <div class="chapter"><div class="chapter-head"><h2 id="h-speedform" class="chapter-title">PURE SPEED<span class="t-grey">FORM</span></h2></div><span class="bar" aria-hidden="true"></span></div>
+      <p class="lead lead-muted">A speedform is a car reduced to its purest line: the shape of speed without motion.</p>
       <div class="triple">
-        <div class="block"><h3>RACKED</h3><p>The designer begins with a block and a feeling. Material comes away until the proportion is right: the stance, the shoulder, the line that says speed before anything moves.</p></div>
-        <div class="block"><h3>REFINED</h3><p>Then the long work. Surfaces are worked, judged in raking light, worked again. Every curve is argued over until nothing more can be taken away.</p></div>
-        <div class="block"><h3>PURIFIED</h3><p>What remains is not a model of a car. It is the essence of one: its beauty and its speed, caught in a single form.</p></div>
+        <div class="block"><h3>SILHOUETTE</h3><p>The line you'd know in the dark from its first stroke.</p></div>
+        <div class="block"><h3>STANCE</h3><p>Attitude before it even moves.</p></div>
+        <div class="block"><h3>SPEED</h3><p>Held still, in iconic form.</p></div>
       </div>
     </div>
   </div>
@@ -86,25 +89,19 @@
 
 <section class="sec sec-white how" id="how" aria-labelledby="h-how">
   <div class="wrap stack">
-    <div class="chapter"><div class="chapter-head"><h2 id="h-how" class="chapter-title">HOW IT WORKS</h2></div><span class="bar" aria-hidden="true"></span></div>
+    <div class="chapter"><div class="chapter-head"><h2 id="h-how" class="chapter-title">YOURS TO SHAPE</h2></div><span class="bar" aria-hidden="true"></span></div>
     <div class="how-grid" data-how>
       <div class="how-col">
         <div data-how-slot></div>
         <figure class="photo">{{pic:detail-tool}}</figure>
-        <h3>THE KIT</h3>
-        <p>Machined from billet. Cool, weighty, exact. The tool that lets you create.</p>
       </div>
       <div class="how-col">
         <div data-how-slot></div>
         <figure class="photo">{{pic:detail-wood}}</figure>
-        <h3>THE PROCESS</h3>
-        <p><span class="nb">Automotive-grade</span> materials, produced to perfection and worked by your hand. From the ether comes the creation, rising to the occasion.</p>
       </div>
       <div class="how-col">
         <div data-how-slot></div>
         <figure class="photo">{{pic:detail-pins}}</figure>
-        <h3>THE CREATION</h3>
-        <p>Every great car is in the library. Choose one, or find a line of your own, then begin again.</p>
       </div>
     </div>
     <ol class="how-list">
@@ -113,40 +110,12 @@
       <li><b>03 THE FORM.</b> A side view. Every pin has risen to its own height and the tips draw the outline of a car. An orange line runs along the roofline. Pure speed. Uncut.</li>
     </ol>
   </div>
-</section><div class="marquee" aria-hidden="true"><div class="marquee-track">{{marquee}}</div></div>
+</section>
 
 <section class="sec sec-black material" id="material" aria-labelledby="h-material">
   <div class="material-hero">
     <figure class="photo photo-wide">{{pic:material}}</figure>
-    <div class="material-title"><div class="wrap"><div class="chapter"><div class="chapter-head"><h2 id="h-material" class="chapter-title">GRADE A MATERIALS</h2></div><span class="bar" aria-hidden="true"></span></div></div></div>
-  </div>
-  <div class="wrap stack">
-
-    <p class="statement">Beauty in every atom.</p>
-    <p class="lead lead-muted">The highest quality <span class="nb">automotive-grade</span> materials, chosen to be touched and enjoyed every day.</p>
-    <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Gallery">
-      <ul class="gallery" id="gallery-track" tabindex="0" aria-label="Gallery images, scroll sideways">
-        <li class="photo">{{pic:gallery-1}}</li>
-        <li class="photo">{{pic:gallery-2}}</li>
-        <li class="photo">{{pic:gallery-3}}</li>
-        <li class="photo">{{pic:gallery-4}}</li>
-        <li class="photo">{{pic:gallery-5}}</li>
-        <li class="photo">{{pic:gallery-6}}</li>
-        <li class="photo">{{pic:gallery-7}}</li>
-        <li class="photo">{{pic:gallery-8}}</li>
-        <li class="photo">{{pic:gallery-9}}</li>
-        <li class="photo">{{pic:gallery-10}}</li>
-        <li class="photo">{{pic:gallery-11}}</li>
-        <li class="photo">{{pic:gallery-12}}</li>
-      </ul>
-      <div class="carousel-ui">
-        <p class="carousel-count" id="carousel-count" aria-live="polite">1 / 2</p>
-        <div class="carousel-btns">
-          <button class="carousel-btn" type="button" id="car-prev" aria-label="Previous image">&larr;</button>
-          <button class="carousel-btn" type="button" id="car-next" aria-label="Next image">&rarr;</button>
-        </div>
-      </div>
-    </div>
+    <div class="material-title"><div class="wrap"><div class="chapter"><div class="chapter-head"><h2 id="h-material" class="chapter-title">GRADE <br class="br-m">A<span class="t-soft">UTOMOTIVE</span><br class="br-m"> MATERIALS</h2></div><span class="bar" aria-hidden="true"></span></div></div></div>
   </div>
 </section>
 
@@ -156,57 +125,66 @@
     <div class="first-hero-text">
       <div class="wrap stack">
         <div class="chapter"><div class="chapter-head"><h2 id="h-one" class="chapter-title">THE FIRST CUT</h2></div><span class="bar" aria-hidden="true"></span></div>
-        <p class="statement">A limited supply. Only 250 to be made worldwide.</p>
-        <p class="lead">Each piece is recorded. Numbered once, never repeated.</p>
       </div>
     </div>
   </div>
   <div class="wrap stack first-below">
+    <p class="statement first-statement">A limited supply. Only 250 to be made worldwide.</p>
     <div class="sizes-block">
       {{sizes}}
     </div>
-    <a class="btn btn-center" href="#collect" data-popup>SCORE YOURS NOW</a>
-    <p class="hero-note cta-note"><span>FREE TO RESERVE.</span></p>
+    <a class="btn btn-center" href="#collect" data-popup>BE ONE OF 250</a>
+    <p class="hero-note cta-note"><span>FREE TO RESERVE</span></p>
   </div>
 </section>
+
 <section class="sec sec-white" id="library" aria-labelledby="h-library">
   <div class="wrap stack">
-    <div class="chapter"><div class="chapter-head"><h2 id="h-library" class="chapter-title">SUPPLY FROM EVERY MANUFACTURER</h2></div><span class="bar" aria-hidden="true"></span></div>
-    <p class="statement">Every car has a firing order.</p>
-    <p class="lead lead-muted">The recipe for the form. All free and exclusive to owners. New cars arriving all the time.</p>
-    <div class="cars-wrap">
-      <ul class="cars" id="cars-scroll" tabindex="0" aria-label="Car forms, scroll sideways">
+    <div class="chapter"><div class="chapter-head"><h2 id="h-library" class="chapter-title">THE VAULT</h2></div><span class="bar" aria-hidden="true"></span></div>
+    <p class="lead lead-muted library-line">Every car's form is coded in its firing order, free to download.</p>
+    <div class="cars-rows" id="cars-rows" role="group" aria-label="Car forms">
 {{cars}}
-      </ul>
-      <button class="cars-btn cars-prev" type="button" aria-label="Earlier cars" data-cars="-1">&#8249;</button>
-      <button class="cars-btn cars-next" type="button" aria-label="More cars" data-cars="1">&#8250;</button>
     </div>
-    <form class="alert" id="alert-form" novalidate>
-      <h3 class="alert-title">TELL ME WHEN A NEW CAR FORM ARRIVES</h3>
+    <form class="alert" id="alert-form" novalidate aria-label="Tell me when a new car form arrives">
+      <div class="field"><label for="alert-car">MAKE A REQUEST</label><input id="alert-car" name="car" maxlength="60" placeholder="Make &amp; model"></div>
       <div class="field"><label for="alert-email">EMAIL</label><input id="alert-email" name="email" type="email" autocomplete="email" required></div>
-      <div class="field"><label for="alert-car">WHICH CAR NEXT?</label><input id="alert-car" name="car" maxlength="60" placeholder="Name a car"></div>
-      <button class="btn" type="submit">TELL ME</button>
-      <p class="fine">By pressing Tell me you agree to be emailed when new forms arrive. Withdraw at any time.</p>
+      <div class="alert-go"><button class="btn" type="submit">REQUEST THIS CAR</button></div>
+      <p class="fine alert-fine">By pressing Request this car you agree to be emailed when new forms arrive. Withdraw at any time.</p>
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="status" id="alert-status" role="status"></p>
     </form>
+  </div>
+</section>
+<section class="sec sec-black gallery-sec" id="gallery" aria-label="Gallery">
+  <div class="wrap">
+    <div class="tiles" id="gallery-tiles">
+      <figure class="tile"><span class="tile-a">{{pic:gallery-1}}</span><span class="tile-b">{{pic:gallery-7}}</span></figure>
+      <figure class="tile"><span class="tile-a">{{pic:gallery-2}}</span><span class="tile-b">{{pic:gallery-8}}</span></figure>
+      <figure class="tile"><span class="tile-a">{{pic:gallery-3}}</span><span class="tile-b">{{pic:gallery-9}}</span></figure>
+      <figure class="tile"><span class="tile-a">{{pic:gallery-4}}</span><span class="tile-b">{{pic:gallery-10}}</span></figure>
+      <figure class="tile"><span class="tile-a">{{pic:gallery-5}}</span><span class="tile-b">{{pic:gallery-11}}</span></figure>
+      <figure class="tile"><span class="tile-a">{{pic:gallery-6}}</span><span class="tile-b">{{pic:gallery-12}}</span></figure>
+      <figure class="tile tile-more"><span class="tile-a">{{pic:gallery-7}}</span><span class="tile-b">{{pic:gallery-2}}</span></figure>
+      <figure class="tile tile-more"><span class="tile-a">{{pic:gallery-8}}</span><span class="tile-b">{{pic:gallery-3}}</span></figure>
+      <figure class="tile tile-more"><span class="tile-a">{{pic:gallery-9}}</span><span class="tile-b">{{pic:gallery-4}}</span></figure>
+      <figure class="tile tile-more"><span class="tile-a">{{pic:gallery-10}}</span><span class="tile-b">{{pic:gallery-5}}</span></figure>
+    </div>
   </div>
 </section>
 
 <section class="sec sec-black" id="delivered" aria-labelledby="h-delivered">
   <div class="wrap deliver-head">
     <div class="chapter"><div class="chapter-head"><h2 id="h-delivered" class="chapter-title">DISCREET DELIVERY</h2></div><span class="bar" aria-hidden="true"></span></div>
-    <p class="statement">Serious contents.</p>
   </div>
   <figure class="photo deliver-photo">{{pic:delivery}}</figure>
   <div class="wrap deliver-list">
     <ul class="box-list">
-      <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 20 24 12l18 8v16L24 44 6 36z"/><path d="M6 20l18 8 18-8M24 28v16"/><path d="M16 17v-5M24 14V8M32 17v-6"/></svg><h3>THE PIECE</h3><p>Black dyed nylon. Aluminium pins.</p></li>
-      <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21"/><path d="M14 15v18M24 15v18M34 15v18M14 24h20"/><text x="14" y="12">1</text><text x="14" y="41">2</text><text x="24" y="12">3</text><text x="24" y="41">4</text><text x="34" y="12">5</text><text x="34" y="41">6</text></svg><h3>THE SHIFTER</h3><p>Perfectly milled billet aluminium.</p></li>
-      <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M10 6h24a4 4 0 0 1 4 4v32H14a4 4 0 0 1-4-4z"/><path d="M10 38a4 4 0 0 1 4-4h24M18 14h14M18 20h14"/></svg><h3>THE LOGBOOK</h3><p>A record of every form you find, and every owner, for provenance.</p></li>
-      <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 4h18l8 8v32H12z"/><path d="M30 4v8h8M18 20h14M18 26h14M18 32h9"/></svg><h3>THE SPEC SHEET</h3><p>Laid out like the one that comes with a new car.</p></li>
-      <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="4" y="10" width="40" height="28" rx="3"/><rect x="10" y="16" width="9" height="9"/><rect x="12.5" y="18.5" width="4" height="4"/><path d="M24 17h14M24 23h14M10 31h4M18 31h2M24 31h14"/></svg><h3>THE OWNER'S CARD</h3><p>Your access to the library.</p></li>
-      <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 38c7 0 9-6 13-12 2-3 4-5 6-5s4 2 6 5c4 6 6 12 13 12z"/><path d="M3 38h42"/><circle class="dot" cx="24" cy="14" r="1"/><circle class="dot" cx="19" cy="11" r=".9"/><circle class="dot" cx="29" cy="10" r=".9"/><circle class="dot" cx="33" cy="16" r=".8"/><circle class="dot" cx="14" cy="17" r=".8"/><circle class="dot" cx="9" cy="32" r=".7"/><circle class="dot" cx="40" cy="31" r=".7"/><circle class="dot" cx="24" cy="6" r=".7"/></svg><h3>THE SURPRISE</h3></li>
+      <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 20 24 12l18 8v16L24 44 6 36z"/><path d="M6 20l18 8 18-8M24 28v16"/><path d="M16 17v-5M24 14V8M32 17v-6"/></svg><h3>THE FORMER</h3><p>Your three dimensional canvas.</p></li>
+      <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21"/><path d="M14 15v18M24 15v18M34 15v18M14 24h20"/><text x="14" y="12">1</text><text x="14" y="41">2</text><text x="24" y="12">3</text><text x="24" y="41">4</text><text x="34" y="12">5</text><text x="34" y="41">6</text></svg><h3>THE SHIFTER</h3><p>Cold and exacting.</p></li>
+      <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M10 6h24a4 4 0 0 1 4 4v32H14a4 4 0 0 1-4-4z"/><path d="M10 38a4 4 0 0 1 4-4h24M18 14h14M18 20h14"/></svg><h3>THE LOGBOOK</h3><p>Provenance, documented.</p></li>
+      <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 4h18l8 8v32H12z"/><path d="M30 4v8h8M18 20h14M18 26h14M18 32h9"/></svg><h3>THE SPEC SHEET</h3><p>Your unique options list.</p></li>
+      <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="4" y="10" width="40" height="28" rx="3"/><rect x="10" y="16" width="9" height="9"/><rect x="12.5" y="18.5" width="4" height="4"/><path d="M24 17h14M24 23h14M10 31h4M18 31h2M24 31h14"/></svg><h3>THE OWNER'S CARD</h3><p>Your key to the vault.</p></li>
+      <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 38c7 0 9-6 13-12 2-3 4-5 6-5s4 2 6 5c4 6 6 12 13 12z"/><path d="M3 38h42"/><circle class="dot" cx="24" cy="14" r="1"/><circle class="dot" cx="19" cy="11" r=".9"/><circle class="dot" cx="29" cy="10" r=".9"/><circle class="dot" cx="33" cy="16" r=".8"/><circle class="dot" cx="14" cy="17" r=".8"/><circle class="dot" cx="9" cy="32" r=".7"/><circle class="dot" cx="40" cy="31" r=".7"/><circle class="dot" cx="24" cy="6" r=".7"/></svg><h3>THE EXTRA</h3><p>Don't tell the dealers.</p></li>
     </ul>
   </div>
 </section>
@@ -214,11 +192,11 @@
 <section class="sec sec-white" id="concours" aria-labelledby="h-concours">
   <div class="wrap concours-grid">
     <div class="stack">
-      <div class="chapter"><div class="chapter-head"><h2 id="h-concours" class="chapter-title">CONCOURS</h2></div><span class="bar" aria-hidden="true"></span></div>
-      <p class="statement">Share what you create.</p>
-      <p class="lead lead-muted">Lines are social. Share the habit.</p>
+      <div class="chapter"><div class="chapter-head"><h2 id="h-concours" class="chapter-title">CONCOURS <span class="nb">D&rsquo;&Eacute;<span class="t-grey">LINE</span>GANCE</span></h2></div><span class="bar" aria-hidden="true"></span></div>
+      <p class="statement">Be inspired.</p>
+      <p class="lead lead-muted">Share the addiction.</p>
       <div class="cta-pair">
-        <a class="btn" href="{{instagramHref}}" target="_blank" rel="noopener">SEE AND SHARE THE COLLECTION ON INSTAGRAM</a>
+        <a class="btn btn-ig" href="{{instagramHref}}" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>SEE THE COLLECTION<span class="sr"> on Instagram</span></a>
       </div>
     </div>
     <div class="phone-stage" aria-hidden="true">
@@ -227,43 +205,38 @@
         <div class="p-grid">{{phoneGrid}}</div>
       </div></div>
     </div>
-  </div>
-  <div class="wrap">
     <ul class="pieces">
       <li><figure>{{pic:piece-911}}<figcaption>PORSCHE 911</figcaption></figure></li>
       <li><figure>{{pic:piece-enzo}}<figcaption>FERRARI ENZO</figcaption></figure></li>
       <li><figure>{{pic:piece-cobra}}<figcaption>SHELBY COBRA</figcaption></figure></li>
     </ul>
-  </div></section>
+  </div>
+</section>
 
 <section class="sec sec-black" id="collect" aria-labelledby="h-collect">
-  <div class="wrap stack">
-    <div class="chapter"><div class="chapter-head"><h2 id="h-collect" class="chapter-title">BE THE FIRST</h2></div><span class="bar" aria-hidden="true"></span></div>
-    <p class="lead lead-muted">Request an allocation and we will be in touch personally. Reserving costs nothing. Allocation is first come, first served.</p>
-
-    <div class="first">
-      <p class="first-lead">It costs nothing. No payment. No card. Nothing is charged until you buy.</p>
-      <div class="means">
-        <h4>WHAT BEING IN THE FIRST DROP MEANS</h4>
-        <p>You are asking for a place in the first 250. We will be in touch about availability, and those who respond quickly and pay will be the ones who receive them. First come, first served.</p>
+  <div class="wrap collect-grid">
+    <div class="stack collect-text">
+      <div class="chapter"><div class="chapter-head"><h2 id="h-collect" class="chapter-title">BE THE FIRST</h2></div><span class="bar" aria-hidden="true"></span></div>
+      <p class="lead lead-muted">Request an allocation and we will be in touch personally. Reserving costs nothing. Allocation is first come, first served.</p>
+    </div>
+    <div class="collect-form">
+      <form id="collect-form" class="form" novalidate>
+        <div class="field"><label for="f-name">NAME</label><input id="f-name" name="name" autocomplete="name" required maxlength="120"><p class="err" id="e-name" role="alert"></p></div>
+        <div class="field"><label for="f-email">EMAIL</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200"><p class="err" id="e-email" role="alert"></p></div>
+        <div class="field"><label for="f-country">COUNTRY</label>
+          <select id="f-country" name="country" required autocomplete="country-name"><option value="">Choose a country</option>{{countryOptions}}</select><p class="err" id="e-country" role="alert"></p></div>
+        <div class="field check"><input id="f-consent" name="consent" type="checkbox" required><label for="f-consent">{{consentText}}</label><p class="err" id="e-consent" role="alert"></p></div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit" id="submit">REQUEST AN ALLOCATION</button>
+        <p class="fine">Your details are used only to contact you about Speedformer. See the <a href="privacy/">privacy policy</a>.</p>
+        <p class="status" id="form-status" role="status"></p>
+      </form>
+      <div class="success" id="success" role="status" tabindex="-1" hidden>
+        <h3>THANK YOU.</h3>
+        <p>We have your request. We will be in touch personally.</p>
       </div>
     </div>
-
-    <form id="collect-form" class="form" novalidate>
-      <div class="field"><label for="f-name">NAME</label><input id="f-name" name="name" autocomplete="name" required maxlength="120"><p class="err" id="e-name" role="alert"></p></div>
-      <div class="field"><label for="f-email">EMAIL</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200"><p class="err" id="e-email" role="alert"></p></div>
-      <div class="field"><label for="f-country">COUNTRY</label>
-        <select id="f-country" name="country" required autocomplete="country-name"><option value="">Choose a country</option>{{countryOptions}}</select><p class="err" id="e-country" role="alert"></p></div>
-      <div class="field check"><input id="f-consent" name="consent" type="checkbox" required><label for="f-consent">{{consentText}}</label><p class="err" id="e-consent" role="alert"></p></div>
-      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="fine">Your details are used only to contact you about Speedformer. See the <a href="privacy/">privacy policy</a>.</p>
-      <button class="btn" type="submit" id="submit">REQUEST AN ALLOCATION</button>
-      <p class="status" id="form-status" role="status"></p>
-    </form>
-    <div class="success" id="success" role="status" tabindex="-1" hidden>
-      <h3>THANK YOU.</h3>
-      <p>We have your request. We will be in touch personally.</p>
-    </div>
+    <p class="first-lead collect-note">It costs nothing. No payment. No card. Nothing is charged until you buy.</p>
   </div>
 </section>
 
@@ -286,22 +259,32 @@
 
 <footer class="site-footer sec-black">
   <div class="wrap footer-col">
-    <img class="footer-logo" src="assets/speedformer-logo-white-on-black.svg" width="1640" height="300" alt="Speedformer">
-    <p class="strap strap-small">PURE SPEED. UNCUT.</p>
-    <p class="fine foot-fine">Car names are used only to describe shapes. No affiliation with, or endorsement by, any car maker is implied.</p>
+    <div class="foot-top">
+      <p class="strap strap-small foot-strap">PURE SPEED. UNCUT.</p>
+      <img class="footer-logo" src="assets/speedformer-logo-orange-on-black.svg" width="1640" height="300" alt="Speedformer">
+    </div>
     <nav class="foot-links" aria-label="Footer">{{footLinks}}</nav>
+    <p class="fine foot-fine">Car names are used only to describe shapes. No affiliation with, or endorsement by, any car maker is implied.</p>
   </div>
 </footer>
 </div>
 
+<aside class="cookie" id="cookie" role="region" aria-label="Cookies" hidden>
+  <p><strong>COOKIES.</strong> This site sets no tracking or advertising cookies. It only remembers a few small settings on your device so it works the way you left it. <a href="cookies/">Cookie policy</a></p>
+  <button class="btn btn-small" type="button" id="cookie-ok">GOT IT</button>
+</aside>
+
 <dialog id="popup" aria-labelledby="pop-h">
   <form method="dialog" class="pop-close"><button aria-label="Close">×</button></form>
-  <p class="pop-label">THE FIRST DROP</p>
+  <svg class="pop-tick" id="pop-tick" viewBox="0 0 52 52" aria-hidden="true" hidden><circle cx="26" cy="26" r="23"/><path d="M15 27l8 8 15-17"/></svg>
+  <p class="pop-label" id="pop-label">THE FIRST DROP</p>
   <span class="bar" aria-hidden="true"></span>
-  <h2 id="pop-h" class="pop-title">SCORE YOURS</h2>
+  <h2 id="pop-h" class="pop-title">BE ONE OF 250</h2>
   <p class="pop-text" id="pop-text"><strong>It's free to reserve.</strong> The first edition: only 250 pieces. Tell us you want in and we will be in touch about availability.</p>
   <form id="pop-form" novalidate>
+    <div class="field pop-extra" hidden><label for="pop-name">NAME</label><input id="pop-name" name="name" autocomplete="name" maxlength="120"><p class="err" id="e-pop-name" role="alert"></p></div>
     <div class="field"><label for="pop-email">EMAIL</label><input id="pop-email" name="email" type="email" autocomplete="email" required><p class="err" id="e-pop-email" role="alert"></p></div>
+    <div class="field pop-extra" hidden><label for="pop-country">COUNTRY</label><select id="pop-country" name="country" autocomplete="country-name"><option value="">Choose a country</option>{{countryOptions}}</select><p class="err" id="e-pop-country" role="alert"></p></div>
     <div class="field check"><input id="pop-consent" name="consent" type="checkbox" required><label for="pop-consent">{{consentText}}</label><p class="err" id="e-pop-consent" role="alert"></p></div>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="btn" type="submit">REQUEST AN ALLOCATION</button>

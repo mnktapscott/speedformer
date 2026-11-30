@@ -47,6 +47,19 @@ def apply_silver():
     SILVER, STEEL = "#9AA0A8", "#5B6168"
     for f, new in (("tokens/speedformer-tokens.css", SILVER), ("hero-anim.js", SILVER), ("how.js", STEEL), ("favicon.svg", SILVER)):
         p = DIST / f; p.write_text(p.read_text(encoding="utf-8").replace("#FF5A1F", new), encoding="utf-8")
+def minify_css(css):
+    """Strips comments and extra whitespace. Nothing else is changed, so the page looks exactly the same."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    css = re.sub(r"\s*([{};])\s*", r"\1", css)
+    css = re.sub(r";}", "}", css)
+    return css.strip() + "\n"
+def hero_preload():
+    """Tells the browser to fetch the hero picture straight away, in the right size."""
+    s = images["hero-art"]; w = s.get("widths") or []
+    if len(w) < 2: return ""
+    ss = ", ".join("images/hero-art%s.webp %dw" % ("" if x == w[-1] else "-%d" % x, x) for x in w)
+    return '<link rel="preload" as="image" type="image/webp" imagesrcset="%s" imagesizes="100vw" fetchpriority="high">' % ss
 def main():
     DIST.mkdir(exist_ok=True)
     for old in DIST.iterdir(): shutil.rmtree(old) if old.is_dir() else old.unlink()   # clear contents, keep the folder (a preview server may be using it)
@@ -56,17 +69,20 @@ def main():
            "base-uri 'none'; form-action 'self'; upgrade-insecure-requests" % connect)
     marquee = "".join("<span>PURE SPEED · UNCUT · NO COMEDOWN ·</span>" for _ in range(8))   # eight copies: two identical halves for a seamless loop
     cars = json.loads((ROOT / "src/cars.json").read_text(encoding="utf-8"))
-    car_cards = "\n".join(   # the car pictures are silver on white; the name is real text underneath
-        '      <li class="car"><figure class="car-photo">%s</figure><h3>%s</h3><a class="car-link" href="#collect" data-popup>GET THE FIRING ORDER</a></li>'
-        % (picture(c["img"]), esc(c["name"])) for c in cars)
+    car_items = [   # the car pictures are silver on white; the name is real text underneath
+        '<li class="car"><figure class="car-photo">%s</figure><a class="car-link" href="#collect" data-popup aria-label="Get the firing order: %s"><svg class="dl" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2v8M4.5 6.8 8 10.3l3.5-3.5M2.5 13.5h11"/></svg><span>%s</span></a></li>'
+        % (picture(c["img"]), esc(c["name"]), esc(c["name"])) for c in cars]
     # the last card: one orange line in the shape of the 911 (the same measured outline as the hero), to request the next car
     prof = json.loads((ROOT / "src/hero-profile.json").read_text(encoding="utf-8"))
     hs = prof["h_px"]; pw = (len(hs) - 1) * prof["step"]; top = max(hs)
     VW, VH = round(pw / .8), round(pw / .8 / 2); ox = (VW - pw) / 2; base = VH * .86
     pts = " ".join("%s%.1f %.1f" % ("M" if i == 0 else "L", ox + i * prof["step"], base - h) for i, h in enumerate(hs))
     line = '<svg class="car-line" viewBox="0 0 %d %d" role="img" aria-label="One orange line in the shape of a Porsche 911"><path d="%s"/></svg>' % (VW, VH, pts)
-    car_cards += '\n      <li class="car car-more"><figure class="car-photo">%s</figure><h3>Another line</h3><a class="car-link" href="#collect" data-popup>REQUEST A CAR</a></li>' % line
-    car_cards += '\n      <li class="car car-spacer" aria-hidden="true"></li>' * ((-(len(cars) + 1)) % 3)   # fill the last column so a loop of copies lines up
+    car_items.append('<li class="car car-more"><figure class="car-photo car-plus-box" aria-hidden="true"><span class="car-plus">+</span></figure><p class="car-note">More coming soon</p></li>')
+    # three rows of cars, each drifting sideways at its own speed like the word wall; each row is its own list, repeated once so the loop joins up
+    def hide(li): return li.replace('<li class="car', '<li aria-hidden="true" class="car', 1).replace('<a class="car-link"', '<a tabindex="-1" class="car-link"')
+    rows = [car_items[r::3] for r in range(3)]
+    car_cards = "\n".join('      <div class="car-row-wrap"><ul class="car-row car-row-%s">%s%s</ul></div>' % ("abc"[r], "".join(rows[r]), "".join(hide(x) for x in rows[r])) for r in range(3))
     strip = ""
     # the phone: mostly cars from the range (white tiles), a few pin pictures (black tiles)
     phone_cars = [c["img"] for c in cars]
@@ -80,15 +96,22 @@ def main():
     import hashlib   # cache-busting version for css/js so browsers always load the latest
     ver = hashlib.md5(b''.join((ROOT / 'src' / f).read_bytes() for f in ('styles.css', 'app.js', 'motion.js', 'hero-anim.js', 'how.js'))).hexdigest()[:8]
     AST = '<svg class="ast" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><rect x="40" y="2" width="20" height="96"/><rect x="40" y="2" width="20" height="96" transform="rotate(60 50 50)"/><rect x="40" y="2" width="20" height="96" transform="rotate(120 50 50)"/></g></svg>'
-    wall = "".join("<span>FORM</span>%s<span>OBSESSION</span>%s" % (AST, AST) for _ in range(8))   # two identical halves loop seamlessly
-    sizes = '<ul class="sizes">' + "".join('<li><p class="size-scale">%s</p><p class="size-dims">%s</p><p class="size-price">%s</p></li>' % (esc(z["scale"]), esc(z["dims"]), esc(z["price"])) for z in cfg.get("sizes", [])) + '</ul>'
+    HOT = AST.replace('class="ast"', 'class="ast hot"')
+    def wall_row(a, b, hot):   # two identical halves so it loops seamlessly; one or two of the asterisks in each half are orange
+        out, k = [], 0
+        for _ in range(8):
+            for w in (a, b): out.append("<span>%s</span>%s" % (w, HOT if (k % 8) in hot else AST)); k += 1
+        return "".join(out)
+    wall = wall_row("FORM", "OBSESSION", set())
+    sizes = '<ul class="sizes">' + "".join('<li><p class="size-scale">%s</p><p class="size-dims">%s</p><p class="size-price"><span class="size-from">FROM</span> %s</p></li>' % (esc(z["scale"]), esc(z["dims"]), esc(z["price"])) for z in cfg.get("sizes", [])) + '</ul>'
     ctx = {
         "wall": wall,
+        "wallA": wall_row("FORM", "OBSESSION", {1, 6}), "wallB": wall_row("PURE SPEED", "UNCUT", {3}), "wallC": wall_row("FORM", "OBSESSION", {4, 7}), "wallD": wall_row("PURE SPEED", "UNCUT", {5}),
         "wall2": "".join("<span>PURE SPEED</span>%s<span>UNCUT</span>%s" % (AST, AST) for _ in range(8)),
         "bandLine": "<span>We don't stop at beautiful.</span><span>We chase the high.</span>",
         "bandTicker": "".join("<span>We don't stop at beautiful.</span>%s<span>We chase the high.</span>%s" % (AST, AST) for _ in range(6)),
         "ver": ver, "sizes": sizes, "siteUrl": cfg.get("siteUrl", "").rstrip("/"),
-        "carStrip": strip, "cars": car_cards, "phoneGrid": phone, "instagramHref": esc(insta),
+        "carStrip": strip, "heroPreload": hero_preload(), "cars": car_cards, "phoneGrid": phone, "instagramHref": esc(insta),
         "cspMeta": '<meta http-equiv="Content-Security-Policy" content="%s">' % csp,
         "marquee": marquee,
         "marquee2": "".join("<span>PURE SPEED. UNCUT. ·</span>" for _ in range(8)),
@@ -105,7 +128,8 @@ def main():
         nav = '<a href="../">BACK TO SPEEDFORMER</a>' + "".join('<a href="../%s/">%s</a>' % (s, t) for s, t in LEGAL)
         page = render(shell, dict(ctx, title=title.title(), h1=title, body=body, legalNav=nav))
         (DIST / slug / "index.html").write_text(page, encoding="utf-8")
-    for f in ("styles.css", "app.js", "motion.js", "hero-anim.js", "how.js", "forms.json", "hero-profile.json", "favicon.svg"): shutil.copy(ROOT / "src" / f, DIST / f)
+    for f in ("app.js", "motion.js", "hero-anim.js", "how.js", "forms.json", "hero-profile.json", "favicon.svg"): shutil.copy(ROOT / "src" / f, DIST / f)
+    (DIST / "styles.css").write_text(minify_css((ROOT / "src" / "styles.css").read_text(encoding="utf-8")), encoding="utf-8")   # the readable file stays in src/; the site gets the small one
     for f in (ROOT / "fonts").glob("*"): shutil.copy(f, DIST / "fonts" / f.name)
     shutil.copy(ROOT / "tokens" / "28-11-2026-speedformer-tokens.css", DIST / "tokens" / "speedformer-tokens.css")
     for f in (ROOT / "assets").glob("*.svg"): shutil.copy(f, DIST / "assets" / f.name)
@@ -127,7 +151,7 @@ def check():
     page = (DIST / "index.html").read_text(encoding="utf-8")
     if page.count("<h1") != 1: errs.append("expected one h1")
     if re.findall(r"\{\{[^}]*\}\}", page): errs.append("unreplaced placeholders")
-    for need in ("250", "PURE SPEED. UNCUT.", "REQUEST AN ALLOCATION", 'id="collect-form"', "GET THE FIRING ORDER", "GRADE A MATERIALS", "DISCREET DELIVERY"):
+    for need in ("250", "PURE SPEED. UNCUT.", "REQUEST AN ALLOCATION", 'id="collect-form"', "Get the firing order", "UTOMOTIVE", "DISCREET DELIVERY"):
         if need not in page: errs.append("page lacks " + need)
     for bad in ("gradient(", " style=", "<script>"):
         if bad in page or bad in (DIST / "styles.css").read_text(encoding="utf-8"): errs.append("forbidden: " + bad)

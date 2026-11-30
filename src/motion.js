@@ -10,7 +10,7 @@
     if (q === 'on' || q === 'off') localStorage.setItem('sf-motion', q);
     pref = localStorage.getItem('sf-motion');
   } catch (e) {}
-  var enabled = pref === 'off' ? false : true;   // motion is on for everyone by default; the footer button switches it off (and remembers)
+  var enabled = pref === 'on' ? true : (pref === 'off' ? false : !reduce);   // by default motion follows the visitor's device setting; ?motion=on or ?motion=off overrides it
   function addToggle() {
     var host = document.querySelector('.foot-links'); if (!host) return;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'motion-toggle';
@@ -18,7 +18,7 @@
     b.addEventListener('click', function () { try { localStorage.setItem('sf-motion', enabled ? 'off' : 'on'); } catch (e) {} location.reload(); });
     host.appendChild(b);
   }
-  addToggle();
+  // (the on/off button in the footer has been removed; ?motion=off and ?motion=on still work)
   if (!enabled) return;
   root.classList.add('motion');
   var $ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
@@ -31,7 +31,9 @@
   $('.chapter, .lead, .block, .stat, .stat-label, .edition > *, .photo, .index-nav, .form').forEach(function (el) { el.setAttribute('data-reveal', ''); });
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
-    $('[data-reveal]').forEach(function (el, i) { el.style.setProperty('--d', ((i % 3) * 90) + 'ms'); io.observe(el); });
+    $('main > section, .end-screen > section, footer').forEach(function (sec) {   // inside each section the title comes first, then the rest follow a beat later, one after another
+      $('[data-reveal]', sec).forEach(function (el, i) { el.style.setProperty('--d', Math.min(i * 110, 440) + 'ms'); io.observe(el); });
+    });
   } else $('[data-reveal]').forEach(function (el) { el.classList.add('in'); });
 
   var band = $('.band')[0]; if (band && 'IntersectionObserver' in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { band.classList.add('in-view'); o.disconnect(); } }, { threshold: .25 }).observe(band); else if (band) band.classList.add('in-view');

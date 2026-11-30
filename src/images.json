@@ -549,5 +549,16 @@
     "w": 540,
     "h": 270,
     "alt": "A Mercedes-Benz G-Class in side view, in silver on white."
+  },
+  "speedform-designer": {
+    "w": 1344,
+    "h": 756,
+    "alt": "A designer in a black T-shirt leans over a polished metal car form on a black plinth, studying its line.",
+    "widths": [
+      480,
+      960,
+      1344
+    ],
+    "sizes": "100vw"
   }
 }

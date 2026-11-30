@@ -1,6 +1,6 @@
 /* Speedformer. Flat colours only. Values come from tokens/speedformer-tokens.css. */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--head, 90px); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; background: var(--sf-ink); color: var(--sf-text-on-dark); font-family: var(--sf-font-body); font-weight: 300; font-size: var(--sf-size-body); line-height: 1.6; -webkit-text-size-adjust: 100%; }
 img { display: block; max-width: 100%; height: auto; }
@@ -406,9 +406,9 @@ a.btn, a.btn:hover, a.btn:focus { text-decoration: none; }
 .product-photo img { width: 100%; height: auto; aspect-ratio: 2400 / 883; object-fit: cover; display: block; }
 .motion .product-photo img { transform: var(--t, none) scale(1.06); }
 /* Hero fills the first screen (below the header): title at the top, drawing in the middle, button at the bottom */
-.hero { min-height: calc(100svh - 81px); padding-top: clamp(48px, 11vh, 130px); }
+.hero { min-height: calc(100svh - var(--head, 90px)); padding-top: clamp(48px, 11vh, 130px); }
 .hero-cta { bottom: clamp(40px, 9vh, 96px); }
-@media (max-width: 700px) { .hero { min-height: calc(100svh - 81px); } }
+@media (max-width: 700px) { .hero { min-height: calc(100svh - var(--head, 90px)); } }
 
 /* Each scroll snaps to the next section (not for visitors who prefer reduced motion) */
 @media (prefers-reduced-motion: no-preference) {
@@ -641,7 +641,7 @@ html.motion { scroll-snap-type: y proximity; }
 [hidden] { display: none !important; }
 
 /* Every section fills the screen (taller content simply runs longer) */
-main > section:not(.hero) { min-height: calc(100svh - 81px); display: flex; flex-direction: column; justify-content: center; }
+main > section:not(.hero) { min-height: calc(100svh - var(--head, 90px)); display: flex; flex-direction: column; justify-content: center; }
 main > section > .wrap { width: 100%; }
 .pure, .first-cut { justify-content: flex-start; }
 .pure .pure-body { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
@@ -651,7 +651,7 @@ main > section > .wrap { width: 100%; }
 .material .carousel-count { color: var(--sf-light-grey); }
 .material .carousel .gallery .photo { background: var(--sf-black); }
 /* FAQ and footer together fill one screen, as two separate colour blocks */
-.end-screen { min-height: calc(100svh - 81px); display: flex; flex-direction: column; scroll-snap-align: start; }
+.end-screen { min-height: calc(100svh - var(--head, 90px)); display: flex; flex-direction: column; scroll-snap-align: start; }
 .end-screen > #faq { flex: 1 0 auto; }
 html.motion .end-screen { scroll-snap-align: start; }
 .end-screen #faq { padding-block: clamp(28px, 4.5vh, 52px); justify-content: center; }
@@ -771,13 +771,13 @@ html.motion .end-screen { scroll-snap-align: start; }
 /* The word wall and the "Before the engine" part are one block, one screen tall */
 #form { justify-content: center; }
 #form > .wrap.stack { gap: clamp(14px, 3svh, 30px); }
-#form .wall-row span, #form .wall-row .ast { font-size: clamp(54px, min(15vw, calc((100svh - 81px) * .125)), 240px); }
+#form .wall-row span, #form .wall-row .ast { font-size: clamp(54px, min(15vw, calc((100svh - var(--head, 90px)) * .125)), 240px); }
 .intro-split { margin-top: 0; }
-.intro-piece { margin: 0 0 0 auto; width: min(64%, calc((100svh - 81px) * .46 * 1.85)); aspect-ratio: 1.85 / 1; overflow: hidden; transform: none; }
+.intro-piece { margin: 0 0 0 auto; width: min(64%, calc((100svh - var(--head, 90px)) * .46 * 1.85)); aspect-ratio: 1.85 / 1; overflow: hidden; transform: none; }
 .intro-piece img { width: 100%; height: 100%; max-width: none; aspect-ratio: auto; object-fit: cover; object-position: 50% 50%; transform: scale(1.04); transform-origin: 50% 50%; }
 @media (max-width: 800px) {
   .intro-piece { width: 100%; transform: none; }
-  #form .wall-row span, #form .wall-row .ast { font-size: clamp(48px, min(15vw, calc((100svh - 81px) * .125)), 120px); }
+  #form .wall-row span, #form .wall-row .ast { font-size: clamp(48px, min(15vw, calc((100svh - var(--head, 90px)) * .125)), 120px); }
 }
 /* THE FIRST CUT fits one screen: the title sits on the picture with the statement, and the picture takes the space left over */
 @media (min-width: 801px) {
@@ -861,3 +861,584 @@ html.motion .end-screen { scroll-snap-align: start; }
 #library .car-photo .car-line { aspect-ratio: 2 / 1; }
 
 .car-line path { vector-effect: non-scaling-stroke; stroke-width: 2.4px; }
+
+/* One timing for every reveal, so the page moves as one piece */
+:root { --sf-ease: cubic-bezier(.2, .7, .2, 1); --sf-dur: .8s; }
+.motion [data-reveal] { transition: opacity var(--sf-dur) var(--sf-ease) var(--d, 0ms), transform var(--sf-dur) var(--sf-ease) var(--d, 0ms); }
+.motion .chapter .bar { transition: transform var(--sf-dur) var(--sf-ease) calc(var(--d, 0ms) + 260ms); }
+
+/* The pop-up: slides up from the bottom on phones, and draws a tick when the request is in */
+dialog[open] { animation: popIn .45s var(--sf-ease); }
+@keyframes sheetUp { from { transform: translateY(100%); } }
+@media (max-width: 640px) {
+  dialog { margin: auto 0 0; width: 100%; max-width: 100%; border-width: 1px 0 0; padding-bottom: calc(clamp(28px, 5vw, 48px) + env(safe-area-inset-bottom)); }
+  dialog[open] { animation: sheetUp .5s var(--sf-ease); }
+}
+.pop-tick { display: block; width: 64px; height: 64px; margin: 0 0 18px; fill: none; stroke: var(--sf-orange); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.pop-tick circle { stroke-dasharray: 145; stroke-dashoffset: 145; animation: draw .7s var(--sf-ease) forwards; }
+.pop-tick path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw .45s var(--sf-ease) .55s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .pop-tick circle, .pop-tick path { animation: none; stroke-dashoffset: 0; } dialog[open] { animation: none; } }
+
+/* The hero holds the page still while it plays once, then a cue invites the scroll */
+html.hero-hold, html.hero-hold body { overflow: hidden; overscroll-behavior: none; }
+.hero-cue { display: none; }
+@media (min-width: 801px) {
+  .motion .hero-cue { display: flex; position: absolute; left: 50%; bottom: clamp(14px, 3svh, 30px); transform: translateX(-50%); flex-direction: column; align-items: center; gap: 8px; font-family: var(--sf-font-display); font-size: 10px; letter-spacing: .3em; color: var(--sf-light-grey); opacity: 0; transition: opacity .6s var(--sf-ease); z-index: 3; pointer-events: none; }
+  .motion .hero.released .hero-cue { opacity: 1; }
+  .hero-cue i { display: block; width: 1px; height: 34px; background: var(--sf-orange); transform-origin: top; animation: cue 1.8s var(--sf-ease) infinite; }
+}
+@keyframes cue { 0% { transform: scaleY(0); opacity: 1; } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hero-cue i { animation: none; } }
+
+/* Cookie notice, bottom right (full width on a phone) */
+.cookie { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: min(380px, calc(100% - 40px)); background: var(--sf-ink); color: var(--sf-text-on-dark); border: 1px solid var(--sf-line-dark); padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; font-size: 13px; line-height: 1.5; opacity: 0; transform: translateY(20px); transition: opacity .5s var(--sf-ease), transform .5s var(--sf-ease); }
+.cookie.on { opacity: 1; transform: none; }
+.cookie p { margin: 0; color: var(--sf-light-grey); }
+.cookie strong { font-family: var(--sf-font-display); font-weight: 400; font-size: 11px; letter-spacing: .24em; color: var(--sf-text-on-dark); }
+.cookie a { color: var(--sf-text-on-dark); text-decoration: underline; text-underline-offset: 3px; }
+.cookie .btn { align-self: flex-start; }
+@media (max-width: 800px) { .cookie { left: 0; right: 0; bottom: 0; width: 100%; border-width: 1px 0 0; padding-bottom: calc(18px + env(safe-area-inset-bottom)); } }
+
+/* GRADE A MATERIALS is one screen: the picture with the title and "Beauty in every atom." on it, and the black bar underneath holds only the line about materials. The gallery is its own screen after it. */
+#material { padding-block: 0; justify-content: flex-start; }
+#material .material-hero { flex: 1 1 auto; position: relative; min-height: 300px; width: 100%; }
+#material .material-hero .photo-wide { position: absolute; inset: 0; margin: 0; clip-path: none !important; }
+#material .material-hero .photo-wide picture, #material .material-hero .photo-wide img { display: block; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+#material .material-hero .photo-wide img { transform: none !important; }
+#material .material-title { position: absolute; left: 0; right: 0; top: 0; max-width: none; padding-top: clamp(18px, 4svh, 56px); z-index: 2; }
+#material .material-title .statement { margin: clamp(10px, 2svh, 22px) 0 0; font-size: clamp(22px, 3.4vw, 48px); color: var(--sf-black); max-width: 22ch; }
+#material .material-bar { background: var(--sf-ink); padding-block: clamp(16px, 3svh, 32px); }
+#material .material-bar .lead { margin: 0; max-width: 70ch; font-size: clamp(15px, 1.6vw, 20px); }
+@media (max-width: 800px) { #material .material-hero { min-height: 58svh; } }
+.gallery-sec { padding-block: clamp(20px, 4svh, 56px); justify-content: center; }
+
+@media (min-width: 801px) { .cars { grid-auto-columns: clamp(150px, 17.5svh, 230px); } }
+
+.car-link { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-size: 9px; letter-spacing: .18em; }
+.car-link span, .car-link .dl { flex: none; }
+.car-link .dl { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.car-link:hover { color: var(--sf-black); }
+
+.intro-lines .lead-accent { color: var(--sf-orange); }
+
+/* the link under each car is the car's name, with the download arrow */
+.car-link { align-items: flex-start; text-align: center; letter-spacing: .1em; line-height: 1.35; max-width: 100%; }
+.car-link .dl { margin-top: 1px; }
+.car-link span { white-space: normal; }
+.car-more .car-link { align-items: center; }
+
+.car-link { white-space: normal; letter-spacing: .06em; }
+.car-link span { flex: 0 1 auto; min-width: 0; white-space: normal; text-align: left; }
+.car-more .car-link { letter-spacing: .14em; white-space: nowrap; }
+
+/* PURE SPEEDFORM: the title sits over the top of the picture */
+#speedform { padding-top: 0; }
+#speedform .pure-body { margin-top: 0; }
+#speedform .pure-text { padding-top: clamp(24px, 5svh, 64px); padding-bottom: clamp(32px, 6svh, 80px); }
+
+#alert-form .btn { white-space: normal; text-align: center; }
+@media (min-width: 801px) { #library .alert { grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; } #library .alert .btn { padding-inline: 28px; } }
+
+/* HOW IT WORKS is one screen: the animations, then the words, then the pictures underneath */
+#how { padding-block: clamp(10px, 2.2svh, 26px); }
+#how > .wrap.stack { gap: clamp(8px, 1.8svh, 20px); }
+#how .chapter-title { font-size: min(var(--sf-size-chapter), calc((100vw - 2 * var(--sf-gutter)) / 9.4), 6.2svh); }
+.how-grid { gap: 0 clamp(16px, 2vw, 32px); align-items: start; }
+.how-col { gap: clamp(4px, .9svh, 10px); }
+.how-col .how-frame { width: min(100%, calc(29svh * 800 / 520)); margin-inline: auto; }
+.how .how-head { font-size: 12px; letter-spacing: .2em; margin: 4px 0 0; }
+.how .how-cap { margin: 4px 0 0; font-size: clamp(12px, 1.5svh, 15px); line-height: 1.45; }
+.how-col .photo { margin: clamp(4px, 1svh, 12px) 0 0; }
+.how-col .photo img { aspect-ratio: auto; height: clamp(100px, 19svh, 220px); }
+@media (max-width: 800px) {
+  .how-grid { display: flex; grid-template-columns: none; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--sf-gutter) * -1); padding-inline: var(--sf-gutter); }
+  .how-grid::-webkit-scrollbar { display: none; }
+  .how-col { flex: 0 0 86%; scroll-snap-align: center; }
+  .how-col .how-frame { width: 100%; }
+  .how-col .photo img { height: 18svh; }
+  .how .how-cap { font-size: 14px; }
+}
+@media (min-width: 801px) { .how .how-cap { min-height: 2.9em; } }
+
+/* the scrolling PURE SPEED. UNCUT. banner sits inside GRADE A MATERIALS, between the picture and the black bar */
+#material .marquee { flex: none; padding-block: clamp(6px, 1.4svh, 14px); border-block: 1px solid var(--sf-line-dark); }
+#material .marquee-track span { font-size: clamp(16px, 3.2svh, 38px); }
+
+
+@media (max-width: 800px) { #material .material-hero { min-height: 40svh; } }
+
+/* the line in the black bar sits at the very bottom of the screen, so it is always shown rather than waiting to scroll into view */
+.motion #material .material-bar [data-reveal] { opacity: 1; transform: none; }
+
+/* ---- Web review ---- */
+/* Before the engine: the picture is larger and fills more of the white space. The words are untouched. */
+.intro-piece { width: min(78%, calc((100svh - var(--head, 90px)) * .52 * 1.85)); }
+#form .wall-row span, #form .wall-row .ast { font-size: clamp(50px, min(14vw, calc((100svh - var(--head, 90px)) * .104)), 220px); }
+.intro-piece img { transform: scale(1.12); }
+
+/* GRADE A MATERIALS: the title on the picture, then one see-through black bar across it with the line in white, and the banner at the bottom of the block */
+#material .material-band { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; background: rgba(11, 11, 11, .62); padding-block: clamp(14px, 2.8svh, 30px); }
+#material .material-line { margin: 0; max-width: 62ch; color: #fff; font-family: var(--sf-font-body); font-weight: 300; font-size: clamp(18px, 2.1vw, 32px); line-height: 1.4; }
+#material .marquee { border-top: 0; }
+
+/* THE FIRST CUT: less black underneath, more of the picture, and the words stay above the product */
+.first-cut { padding-bottom: clamp(10px, 2svh, 22px) !important; }
+
+/* CONCOURS: the phone and the three pieces share one screen */
+#concours { padding-block: clamp(12px, 2.4svh, 28px); }
+#concours .concours-grid { gap: clamp(16px, 3vw, 48px); }
+#concours .chapter-title { font-size: min(clamp(28px, 4.6vw, 72px), 6.5svh); }
+#concours .statement { font-size: clamp(22px, 4svh, 44px); margin: 0; }
+#concours .stack { gap: clamp(8px, 1.8svh, 20px); }
+#concours .phone { width: clamp(110px, 17svh, 180px); }
+#concours .phone-stage { padding: clamp(6px, 1.4svh, 16px) 0; }
+#concours .pieces { margin-top: clamp(8px, 1.8svh, 22px); gap: clamp(12px, 1.6vw, 24px); }
+#concours .pieces img { aspect-ratio: auto; height: clamp(90px, 19svh, 200px); }
+#concours .pieces figcaption { margin-top: 6px; font-size: 11px; }
+
+/* BE THE FIRST: the words on the left, the entry box on the right, one screen */
+#collect { padding-block: clamp(16px, 3svh, 40px); }
+.collect-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.collect-text { gap: clamp(12px, 2.4svh, 24px); }
+.collect-form .form { max-width: none; gap: clamp(10px, 1.8svh, 20px); }
+.collect-form .field.check label { font-size: 13px; }
+@media (max-width: 800px) { .collect-grid { grid-template-columns: 1fr; } }
+@media (min-width: 801px) { #concours .phone { width: clamp(110px, 19svh, 200px); } #concours .pieces img { height: clamp(90px, 22svh, 230px); } }
+
+/* ---- Second web review ---- */
+/* Intro: one more line of the word wall underneath; the picture is shown whole and larger (its white edges simply overlap the white page) */
+#form .wall-row span, #form .wall-row .ast { font-size: clamp(44px, min(11vw, calc((100svh - var(--head, 90px)) * .082)), 180px); }
+.wall-wrap-after { margin-top: clamp(4px, 1svh, 12px); }
+.intro-piece { overflow: visible; width: min(66%, calc((100svh - var(--head, 90px)) * .44 * 1.85)); aspect-ratio: 1.85 / 1; }
+.intro-piece img { object-fit: contain; mix-blend-mode: multiply; transform: scale(1.32); transform-origin: 50% 52%; }
+.intro-lines { z-index: 1; }
+
+/* THE FIRST CUT: only the title on the picture; the supply line sits in the black above the sizes */
+.first-statement { margin: 0; text-align: center; font-size: clamp(18px, 2.3vw, 34px); color: var(--sf-text-on-dark); }
+.first-below { gap: clamp(8px, 1.8svh, 18px); }
+
+/* LIBRARY sign-up: email, which car next, and the black button on one row; the small print sits under the button */
+#library .alert { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: start; }
+#library .alert .field input { border: 1px solid #9A9A9A; padding: 12px 14px; background: #fff; color: var(--sf-black); min-height: 46px; box-sizing: border-box; width: 100%; }
+#library .alert .field input::placeholder { color: #767676; }
+#library .alert .field label { margin-bottom: 6px; }
+#library .alert-go { display: flex; flex-direction: column; gap: 8px; max-width: 300px; }
+#library .alert-go .btn { width: 100%; min-height: 46px; padding-block: 12px; }
+#library .alert .alert-go .fine { grid-column: auto; margin: 0; font-size: 11px; line-height: 1.4; }
+#library .alert .field { align-self: start; }
+#library .alert .alert-go { align-self: end; }
+
+/* GALLERY: six tiles that fade out to black and come back as a different picture, slowly and out of step */
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 1.2vw, 16px); }
+.tile { position: relative; margin: 0; aspect-ratio: 3 / 2; background: #000; overflow: hidden; }
+.tile > span { position: absolute; inset: 0; display: block; transition: opacity 1.4s ease; }
+.tile picture, .tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tile .tile-a { opacity: 1; transition-delay: 1.4s; }
+.tile .tile-b { opacity: 0; transition-delay: 0s; }
+.tile.alt .tile-a { opacity: 0; transition-delay: 0s; }
+.tile.alt .tile-b { opacity: 1; transition-delay: 1.4s; }
+html:not(.motion) .tile > span { transition: none; }
+@media (max-width: 800px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+
+/* CONCOURS: the words, the larger phone in the middle, the three pieces stacked on the right */
+#concours .concours-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr) minmax(0, .9fr); align-items: center; }
+#concours .phone { width: clamp(130px, 25svh, 250px); }
+#concours .phone-stage { padding: 0; }
+#concours .pieces { margin: 0; grid-template-columns: 1fr; gap: clamp(8px, 1.6svh, 18px); }
+#concours .pieces img { height: clamp(80px, 17.5svh, 190px); width: 100%; object-fit: cover; }
+#concours .pieces figcaption { margin-top: 4px; font-size: 10px; }
+@media (max-width: 800px) { #concours .concours-grid { grid-template-columns: 1fr; } #concours .pieces { grid-template-columns: repeat(3, 1fr); } #concours .phone { width: min(220px, 56vw); } }
+.wall-row span, .wall-row .ast { color: #C8C8C8; }
+
+.intro-piece img { transform: scale(1.7); transform-origin: 52% 52%; }
+
+.intro-piece img { transform: scale(1.5); transform-origin: 52% 46%; }
+
+.first-statement { max-width: none; }
+.first-statement .w { opacity: 1 !important; }
+
+/* ---- Third web review ---- */
+/* Intro lines: a rule between each, stepped in a little further each time */
+.intro-lines .l1 { padding-left: 0; }
+.intro-lines .l2 { padding-left: clamp(14px, 1.8vw, 28px); }
+.intro-lines .l3 { padding-left: clamp(28px, 3.6vw, 56px); }
+.intro-lines .sep { margin: clamp(6px, 1.1svh, 12px) 0; }
+
+/* Materials: the line sits in the middle of the picture in black */
+#material .material-center { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 var(--sf-gutter); gap: clamp(6px, 1.4svh, 16px); pointer-events: none; }
+#material .material-big { margin: 0; font-family: var(--sf-font-display); font-weight: 500; font-size: clamp(34px, 6.4vw, 104px); letter-spacing: .04em; line-height: 1.05; color: var(--sf-black); }
+#material .material-sub { margin: 0; font-family: var(--sf-font-body); font-weight: 400; font-size: clamp(18px, 2.4vw, 38px); line-height: 1.3; color: var(--sf-black); }
+
+/* Library: the small print runs along the bottom, so the email box, the car box and the button line up */
+#library .alert { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; }
+#library .alert-go { max-width: none; align-self: end; display: block; }
+#library .alert-go .btn { width: auto; white-space: nowrap; padding-inline: 34px; }
+#library .alert .alert-fine { grid-column: 1 / -1; margin: 4px 0 0; font-size: 11px; line-height: 1.4; }
+.car-more .car-line path { stroke: #C8C8C8; }
+.car-note { margin: 0; text-align: center; font-family: var(--sf-font-display); font-size: clamp(9px, 1.05svh, 11px); letter-spacing: .1em; text-transform: uppercase; color: var(--sf-graphite); line-height: 1.35; max-width: 17ch; }
+
+/* Concours: the phone is bigger and slips a little under the stack of pieces */
+#concours .concours-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr) minmax(0, .95fr); }
+#concours .phone-stage { position: relative; z-index: 0; margin-right: -14%; }
+#concours .phone { width: clamp(150px, 31svh, 310px); }
+#concours .pieces { position: relative; z-index: 1; }
+#concours .pieces img { box-shadow: none; }
+.btn-ig { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; width: auto; }
+.btn-ig .ig { width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.7; }
+
+/* Be the First: the "costs nothing" line runs across the bottom of the block */
+.collect-grid { row-gap: clamp(16px, 3svh, 36px); }
+.collect-note { grid-column: 1 / -1; margin: 0; padding-top: clamp(14px, 2.4svh, 26px); border-top: 1px solid var(--sf-line-dark); font-size: clamp(15px, 1.6vw, 22px); }
+
+/* Footer: the logo on the left, PURE SPEED. UNCUT. in orange on the right; the links in a straight row; the car-names note on one line underneath */
+.footer-col { align-items: stretch; gap: 16px; }
+.foot-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.foot-strap { margin: 0; color: var(--sf-orange); letter-spacing: .3em; }
+.foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 36px; }
+.foot-links a { display: inline-flex; align-items: center; gap: 10px; line-height: 1; padding: 6px 0; }
+.foot-fine { max-width: none; margin: 0; }
+@media (max-width: 800px) { .foot-top { flex-wrap: wrap; } .foot-fine { font-size: 11px; } }
+#form .wall-row span, #form .wall-row .ast { font-size: clamp(40px, min(10vw, calc((100svh - var(--head, 90px)) * .072)), 160px); }
+.intro-lines { gap: 2px; }
+.intro-lines .sep { margin: clamp(3px, .7svh, 8px) 0; }
+
+#material .material-big { font-size: clamp(30px, 5vw, 82px); letter-spacing: .02em; white-space: nowrap; }
+#material .material-sub { font-weight: 500; }
+#material .material-hero .photo-wide::after { content: ""; position: absolute; inset: 0; background: rgba(255, 255, 255, .26); pointer-events: none; }
+
+@media (min-width: 801px) { #concours .phone-stage { margin-right: -30%; } #concours .phone { width: clamp(150px, 33svh, 330px); } }
+
+@media (min-width: 801px) { #concours .phone-stage { margin-right: 0; transform: translateX(17%); } }
+
+@media (min-width: 801px) { #concours .phone-stage { margin-right: -30%; transform: translateX(clamp(40px, 5vw, 90px)); } }
+
+#concours .pieces figcaption { display: inline-block; background: var(--sf-white); padding: 2px 8px 2px 0; position: relative; }
+
+.foot-strap { color: var(--sf-light-grey); }
+#library .library-line { white-space: nowrap; max-width: none; }
+@media (max-width: 800px) { #library .library-line { white-space: normal; } }
+
+/* Before the engine: four single lines, stepped in a little further each time, no rules between them */
+.intro-lines .lead { white-space: nowrap; }
+.intro-lines { gap: clamp(8px, 1.6svh, 18px); }
+.intro-lines .l1 { padding-left: 0; }
+.intro-lines .l2 { padding-left: clamp(14px, 1.7vw, 26px); }
+.intro-lines .l3 { padding-left: clamp(28px, 3.4vw, 52px); }
+.intro-lines .l4 { padding-left: clamp(42px, 5.1vw, 78px); }
+@media (max-width: 800px) { .intro-lines .lead { white-space: normal; } }
+
+/* word wall: fills the block from top to bottom */
+#form { padding-block: 0; }
+#form > .wrap.stack { gap: 0; }
+#form .wall-row span, #form .wall-row .ast { font-size: clamp(40px, min(14vw, calc((100svh - var(--head, 90px)) * var(--wallk, .132))), 200px); }
+
+.intro-lines .l4 { margin-top: clamp(14px, 3.2svh, 34px); }
+.chapter-title .t-grey { color: var(--sf-light-grey); }
+
+/* Pure Speedform: three short captions, set larger now that each is one line */
+#speedform .block p { font-size: clamp(16px, 1.55vw, 24px); line-height: 1.35; color: var(--sf-text-on-dark); }
+#speedform .block h3 { margin-bottom: 10px; }
+#speedform .pure-text .lead { font-size: clamp(20px, 2.2vw, 34px); }
+
+#speedform .pure-text .lead { max-width: none; }
+
+#speedform .block .ico { display: block; width: clamp(34px, 3.4vw, 48px); height: clamp(34px, 3.4vw, 48px); margin: 0 0 clamp(8px, 1.6svh, 16px); fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.chapter-title .t-grey { color: #6F6F6F; }
+
+#speedform .block .ico { width: clamp(44px, 4.6vw, 68px); height: clamp(44px, 4.6vw, 68px); stroke-width: 1.4; }
+
+#speedform .block .ico .dot { fill: #fff; stroke: none; }
+
+/* YOURS TO SHAPE: larger animations and pictures to use the space */
+@media (min-width: 801px) { .how-col .how-frame { width: min(100%, calc(var(--howa, 31svh) * 800 / 520)); } .how-col .photo img { height: clamp(100px, var(--howp, 35svh), 520px); } }
+
+#material .chapter-title .t-soft { opacity: .55; }
+
+/* GRADE A(UTOMOTIVE) MATERIALS: only the title on the picture. The picture comes into focus as it arrives, then drifts very slowly. */
+#material .material-hero .photo-wide::after { display: none; }
+#material .material-hero .photo-wide { overflow: hidden; }
+#material .material-hero .photo-wide picture { display: block; width: 100%; height: 100%; }
+.motion #material .material-hero .photo-wide picture { transform-origin: 38% 52%; animation: matDrift 28s ease-in-out infinite alternate; will-change: transform; }
+.motion #material .material-hero .photo-wide img { filter: blur(16px); transition: filter 2.2s cubic-bezier(.2, .7, .2, 1) .15s; }
+.motion #material .material-hero .photo-wide.in img { filter: blur(0); }
+@keyframes matDrift { from { transform: scale(1.04) translate3d(0, 0, 0); } to { transform: scale(1.12) translate3d(-1.8%, -1.2%, 0); } }
+@media (prefers-reduced-motion: reduce) { #material .material-hero .photo-wide picture { animation: none; } }
+#material .chapter-title .t-soft { opacity: .5; }
+
+.car-plus { margin: 0; font-family: var(--sf-font-display); font-weight: 300; font-size: 22px; line-height: 1; color: var(--sf-graphite); }
+.car-more { gap: 2px; }
+
+@media (min-width: 801px) { .cars { grid-auto-columns: clamp(150px, var(--carw, 27svh), 260px); } }
+
+.car-plus-box { display: flex; align-items: center; justify-content: center; aspect-ratio: 2 / 1; }
+.car-plus-box .car-plus { font-size: clamp(34px, 5svh, 56px); font-weight: 300; color: #C8C8C8; line-height: 1; }
+
+/* the pop-up fits a normal screen even with the extra fields */
+dialog { max-height: calc(100svh - 24px); overflow-y: auto; }
+#pop-form { gap: 14px; }
+#pop-form .field input, #pop-form .field select { min-height: 40px; }
+.pop-title { font-size: clamp(24px, 3.4vw, 34px); }
+#popup .pop-text { margin-bottom: 14px; }
+
+/* vault form: the car box is the long one; the email box is as wide as the button */
+@media (min-width: 801px) { #library .alert { grid-template-columns: minmax(0, 1fr) clamp(240px, 22vw, 330px) clamp(240px, 22vw, 330px); } #library .alert-go .btn { width: 100%; padding-inline: 12px; } #library .alert-go { max-width: none; } }
+#library .alert .field label { color: var(--sf-black); }
+#alert-car::placeholder { color: var(--sf-orange); opacity: 1; }
+
+#library .alert .field input#alert-car::placeholder { color: var(--sf-orange); opacity: 1; }
+
+.size-from, .size-vat { font-family: var(--sf-font-display); font-size: .32em; letter-spacing: .2em; color: var(--sf-light-grey); vertical-align: middle; }
+.size-from { margin-right: .5em; }
+.size-vat { margin-left: .4em; }
+
+/* THE VAULT: three rows of cars, each drifting sideways at its own speed, like the word wall. Hover pauses them. */
+.cars-rows { display: flex; flex-direction: column; gap: clamp(8px, 1.8svh, 18px); overflow: hidden; }
+.car-row-wrap { overflow: hidden; }
+.car-row { display: flex; width: max-content; list-style: none; margin: 0; padding: 0; animation: sfMarquee 150s linear infinite; }
+.car-row-b { animation-duration: 210s; margin-left: -14vw; }
+.car-row-c { animation-duration: 115s; margin-left: -28vw; }
+.car-row:hover { animation-play-state: paused; }
+.car-row .car { flex: 0 0 clamp(150px, var(--carw, 27svh), 260px); margin-right: clamp(16px, 2.2vw, 36px); align-items: center; }
+@media (max-width: 800px) { .car-row .car { flex-basis: 44vw; } }
+html:not(.motion) .car-row { animation: none; }
+html:not(.motion) .car-row-wrap { overflow-x: auto; }
+
+/* the word wall: one or two asterisks in each row glow orange */
+.wall-row .ast.hot { color: var(--sf-orange); }
+@media (min-width: 801px) { #concours .phone-stage { margin-right: var(--phm, -14%); transform: translateX(var(--pht, 0px)); } }
+
+@media (min-width: 801px) { #concours .phone-stage { transform: translateX(clamp(70px, 7.6vw, 130px)); } }
+
+#concours .chapter-title { font-size: clamp(24px, 3vw, 46px); line-height: 1.1; letter-spacing: .06em; }
+
+@media (min-width: 801px) { #concours .phone-stage { transform: translateX(clamp(44px, 5.4vw, 96px)); } }
+#concours .pieces figcaption { background: none; padding: 0; margin-top: 4px; }
+
+/* the accent on the E of ELINEGANCE is orange */
+.e-acc { position: relative; display: inline-block; }
+.e-acc i { position: absolute; left: .12em; top: -.46em; font-style: normal; font-weight: 600; color: var(--sf-orange); line-height: 1; }
+
+#concours .chapter-title { line-height: 1.4; }
+.e-acc i { font-size: 1.15em; top: -.5em; }
+
+.e-acc i { font-size: 1.7em; font-weight: 700; left: .06em; top: -.62em; }
+#concours .chapter-title { line-height: 1.5; }
+
+.e-acc i { font-size: 1.3em; font-weight: 700; left: .08em; top: -.3em; }
+
+@media (min-width: 801px) { #concours .phone-stage { margin-right: 0; transform: none; justify-self: center; } }
+#concours .chapter-title { line-height: 1.3; }
+.e-acc i { font-size: 1.02em; font-weight: 600; left: .1em; top: -.36em; }
+
+#concours .chapter-title { line-height: 1.2; }
+
+#concours .chapter-title .t-grey { color: #A3A3A3; }
+
+/* ---- PHONES: every snapped screen holds its whole block ---- */
+@media (max-width: 800px) {
+  /* THE FIRST CUT: the three sizes sit in a row */
+  .first-cut { justify-content: flex-start; }
+  .first-cut .first-hero { min-height: 0; }
+  .first-cut .first-hero .family-photo { position: relative; inset: auto; height: auto; }
+  .first-statement { font-size: clamp(15px, 4.6vw, 20px); line-height: 1.3; }
+  .first-below { gap: 10px; padding-top: 10px; }
+  .sizes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .sizes li { padding-top: 10px; gap: 4px; }
+  .size-scale { font-size: 11px; letter-spacing: .12em; }
+  .size-dims { font-size: 8px; letter-spacing: .02em; line-height: 1.3; }
+  .size-price { font-size: 19px; line-height: 1.1; }
+  .size-from { display: block; margin: 0 0 2px; font-size: 8px; }
+
+  /* THE VAULT */
+  #library { padding-block: 12px; }
+  #library > .wrap.stack { gap: 8px; }
+  #library .chapter-title { font-size: clamp(26px, 8vw, 36px); }
+  #library .library-line { white-space: normal; font-size: 14px; line-height: 1.35; }
+  .car-row .car { flex-basis: 34vw; margin-right: 14px; }
+  .car h3, .car-link { font-size: 8px; }
+  .cars-rows { gap: 6px; }
+  #library .alert { grid-template-columns: 1fr; gap: 8px; padding-top: 10px; }
+  #library .alert .field input { min-height: 40px; padding: 8px 12px; }
+  #library .alert .field label { margin-bottom: 3px; font-size: 9px; }
+  #library .alert-go .btn { min-height: 42px; width: 100%; }
+  #library .alert .alert-fine { font-size: 9px; margin: 0; }
+
+  /* DISCREET DELIVERY: the six items in two rows of three */
+  #delivered .deliver-head { padding-block: 14px; }
+  #delivered .deliver-head .chapter-title { font-size: clamp(24px, 7.4vw, 32px); }
+  #delivered .deliver-photo { aspect-ratio: 16 / 9; }
+  #delivered .box-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 10px; }
+  #delivered .box-list li { padding-top: 8px; }
+  #delivered .box-list .ico { width: 24px; height: 24px; margin-bottom: 6px; }
+  #delivered .box-list h3 { font-size: 8px; letter-spacing: .12em; margin-bottom: 3px; }
+  #delivered .box-list p { font-size: 10px; line-height: 1.3; }
+
+  /* BE THE FIRST */
+  #collect { padding-block: 14px; }
+  .collect-grid { row-gap: 10px; gap: 12px; }
+  #collect .chapter-title { font-size: clamp(28px, 9vw, 40px); }
+  #collect .lead { font-size: 14px; line-height: 1.35; }
+  .collect-text { gap: 8px; }
+  .collect-form .form { gap: 8px; }
+  .collect-form .field input, .collect-form .field select { min-height: 38px; }
+  .collect-form .field label { font-size: 9px; margin-bottom: 2px; }
+  .collect-form .field.check label { font-size: 11px; line-height: 1.35; }
+  .collect-form .fine { font-size: 10px; }
+  .collect-note { font-size: 12px; padding-top: 8px; }
+}
+@media (max-width: 800px) { .first-cut .first-hero .family-photo img { aspect-ratio: auto; height: 38svh; object-fit: cover; object-position: 50% 100%; } .first-hero-text { padding-top: 14px; } }
+
+@media (max-width: 800px) { #library .alert-go { width: 100%; max-width: none; } #library .alert-go .btn { display: block; width: 100%; } }
+
+@media (max-width: 800px) { #delivered .deliver-photo { aspect-ratio: auto; height: 42svh; flex: none; } #delivered .deliver-photo img { object-position: 50% 45%; } }
+
+/* PHONES: the last screen (FAQ and footer) fits too, and every swipe lands on the next whole block */
+@media (max-width: 800px) {
+  #faq { padding-block: 14px; }
+  #faq > .wrap.stack { gap: 8px; }
+  #faq .chapter-title { font-size: clamp(30px, 9vw, 40px); }
+  .faq summary { padding-block: 11px; font-size: 11px; line-height: 1.35; }
+  .faq p { font-size: 13px; margin-bottom: 12px; }
+  .site-footer { padding-block: 16px; }
+  .end-screen .footer-col, .footer-col { gap: 10px; }
+  .foot-top { gap: 8px; }
+  .footer-logo { width: 150px; }
+  .foot-links { gap: 6px 18px; font-size: 9px; }
+  html.motion { scroll-snap-type: y mandatory; }
+  html.motion main > section, html.motion .end-screen { scroll-snap-stop: always; }
+}
+/* SHORTER PHONES (about 667px tall): the same blocks, a little tighter, so they still fit one screen */
+@media (max-width: 800px) and (max-height: 760px) {
+  #speedform .triple { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  #speedform .block h3 { font-size: 9px; letter-spacing: .14em; }
+  #speedform .block p { font-size: 12px; line-height: 1.3; }
+  #speedform .pure-text .lead { font-size: 16px; line-height: 1.3; }
+  #speedform .pure-text { gap: 12px; padding-block: 14px; }
+  .first-cut .first-hero .family-photo img { height: 29svh; }
+  .size-price { font-size: 17px; }
+  .car-row .car { flex-basis: 30vw; margin-right: 12px; }
+  #library .alert .field input { min-height: 36px; padding: 6px 10px; }
+  #library .alert-go .btn { min-height: 38px; }
+  #library .lead { font-size: 13px; }
+  #delivered .deliver-photo { height: 33svh; }
+  #collect { padding-block: 8px; }
+  #collect .chapter-title { font-size: clamp(26px, 8vw, 34px); }
+  #collect .lead { font-size: 12.5px; line-height: 1.3; }
+  .collect-form .form { gap: 6px; }
+  .collect-form .field input, .collect-form .field select { min-height: 34px; }
+  .collect-form .field label { margin-bottom: 0; }
+  .collect-form .field.check label { font-size: 10px; }
+  .collect-form .btn { min-height: 40px; }
+  .collect-note { font-size: 11px; }
+  .faq summary { padding-block: 8px; }
+}
+@media (max-width: 800px) and (max-height: 700px) {
+  .first-cut .first-hero .family-photo img { height: 25svh; }
+  .car-row .car { flex-basis: 27vw; margin-right: 10px; }
+  .car-row .car .car-link span { font-size: 7px; }
+  #library .chapter-title { font-size: clamp(22px, 7vw, 28px); }
+  #library .alert { gap: 5px; padding-top: 6px; }
+  #library .alert .field label { font-size: 8px; }
+  #library .alert .alert-fine { font-size: 8px; line-height: 1.25; }
+  #collect .chapter-title { font-size: clamp(22px, 7vw, 28px); }
+  #collect .lead { font-size: 12px; }
+  .collect-text { gap: 4px; }
+  .collect-grid { row-gap: 6px; gap: 8px; }
+  .collect-form .form { gap: 4px; }
+  .collect-form .fine { font-size: 9px; line-height: 1.25; }
+  .collect-form .field.check label { font-size: 9.5px; }
+  .collect-note { padding-top: 5px; }
+}
+/* ---- PHONES, round two ---- */
+/* the gallery: ten tiles in five rows, filling the whole screen */
+.tile-more { display: none; }
+@media (max-width: 800px) {
+  .tile-more { display: block; }
+  #gallery { padding-block: 10px; justify-content: stretch; }
+  #gallery > .wrap { height: 100%; flex: 1; display: flex; }
+  #gallery .tiles { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(5, 1fr); gap: 8px; width: 100%; height: calc(100svh - var(--head, 81px) - 20px); }
+  #gallery .tile { aspect-ratio: auto; min-height: 0; }
+}
+
+/* Concours on a phone: the words, then the phone, then the three pieces in a row, so nothing sits on top of anything */
+@media (max-width: 800px) {
+  #concours { padding-block: 12px; }
+  #concours .concours-grid { grid-template-columns: 1fr; gap: 10px; justify-items: stretch; align-items: start; }
+  #concours .chapter-title { font-size: clamp(22px, 7vw, 30px); }
+  #concours .statement { font-size: clamp(18px, 5.4vw, 24px); }
+  #concours .lead { font-size: 14px; }
+  #concours .stack { gap: 6px; }
+  #concours .btn-ig { padding: 11px 18px; }
+  #concours .phone-stage { margin: 0; transform: none; justify-self: center; padding: 0; }
+  #concours .phone { width: clamp(104px, 19svh, 150px); transform: rotateZ(4deg); }
+  #concours .pieces { grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; }
+  #concours .pieces img { height: clamp(56px, 11svh, 110px); }
+  #concours .pieces figcaption { font-size: 7px; letter-spacing: .14em; }
+}
+@media (max-width: 800px) { #concours .phone { width: clamp(104px, 22.5svh, 190px); } #concours .pieces img { height: clamp(56px, 12svh, 120px); } }
+
+/* the word wall fills the intro block on a phone, top to bottom */
+@media (max-width: 800px) { #form { padding-block: 0; } #form .wall-row span, #form .wall-row .ast { font-size: calc((100svh - var(--head, 81px)) * var(--wallm, .131)); } }
+
+@media (max-width: 800px) and (max-height: 700px) {
+  #form .wall-row span, #form .wall-row .ast { font-size: calc((100svh - var(--head, 81px)) * var(--wallm, .106)); }
+  #concours { padding-block: 8px; }
+  #concours .concours-grid { gap: 6px; }
+  #concours .phone { width: clamp(88px, 16.5svh, 140px); }
+  #concours .pieces img { height: clamp(48px, 10svh, 100px); }
+  #concours .lead { font-size: 12px; }
+  #concours .statement { font-size: 17px; }
+  #concours .chapter-title { font-size: clamp(20px, 6.4vw, 26px); }
+  #concours .btn-ig { padding: 9px 14px; }
+}
+
+/* on a phone the whole picture, and so the whole drawing, is shown, smaller, in the middle of the hero */
+@media (max-width: 799px) { .hero-img img, .hero-bright img { object-fit: contain; object-position: 50% 34%; } }
+
+/* ---- PHONES ONLY (the web version is untouched) ---- */
+.br-m { display: none; }
+.how-dots { display: none; }
+@media (max-width: 800px) {
+  /* GRADE AUTOMOTIVE MATERIALS: large, on three lines */
+  .br-m { display: inline; }
+  #material .chapter-title { font-size: clamp(30px, 10vw, 44px); line-height: 1.08; letter-spacing: .05em; }
+  #material .material-title { padding-top: 18px; }
+
+  /* titles sit up near the top, like Concours and Discreet Delivery */
+  #how, #library { justify-content: flex-start; padding-top: 20px; }
+  .first-cut { padding-top: 0; }
+  .first-hero-text { padding-top: 20px; }
+
+  /* Yours to Shape: dots under the cards show there are three steps, and which one you are on */
+  .how-dots { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 6px; }
+  .how-dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: #CFCFCF; cursor: pointer; transition: background .3s, transform .3s; }
+  .how-dots button.on { background: var(--sf-black); transform: scale(1.3); }
+  .how-dots button:focus-visible { outline: 2px solid var(--sf-orange); outline-offset: 3px; }
+  .how-col .photo img { height: 24svh; }
+  .how-col { flex-basis: 84%; }
+}
+@media (max-width: 800px) {
+  main > section.first-cut { justify-content: flex-start; }
+  .first-cut .first-hero .family-photo img { height: 46svh; }
+  .how-col .photo img { height: 30svh; }
+  .car-row .car { flex-basis: 40vw; }
+  #delivered .deliver-photo { height: 49svh; }
+}
+@media (max-width: 800px) and (max-height: 700px) {
+  .first-cut .first-hero .family-photo img { height: 34svh; }
+  .how-col .photo img { height: 22svh; }
+  .car-row .car { flex-basis: 31vw; }
+  #delivered .deliver-photo { height: 37svh; }
+  #material .chapter-title { font-size: clamp(26px, 8.6vw, 38px); }
+}
+
+@media (max-width: 800px) { #concours .phone { width: clamp(100px, 19.5svh, 170px); } #concours .pieces img { height: clamp(52px, 11svh, 110px); } }
+
+@media (max-width: 800px) and (min-height: 701px) { .how-col .photo img { height: 35svh; } }
+
+/* the full-contrast picture's blacks are lifted a touch so they match the page black under the logo and the header, with no visible edge */
+.hero-bright img { filter: url(#hero-lift); }
+html:not(.motion) .hero-img > picture img { filter: url(#hero-lift); }
+
+@media (max-width: 800px) and (max-height: 700px) { #concours .phone { width: clamp(84px, 15svh, 140px); } #concours .pieces img { height: clamp(44px, 9.5svh, 100px); } }

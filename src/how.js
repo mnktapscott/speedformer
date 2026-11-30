@@ -8,9 +8,9 @@
   var animate = document.documentElement.classList.contains('motion');
   var LW = 800, LH = 520, LINE = '#111111', DIM = '#D4D4D4', DIM2 = '#9A9A9A', ORANGE = '#FF5A1F'   // black line work on the white section;
   var STEPS = [
-    { n: '01', name: 'THE FIRING ORDER', cap: 'The blueprint.', dur: 4 },
-    { n: '02', name: 'THE RISE', cap: 'You\u0027re in precise control of the motion.', dur: 4.5 },
-    { n: '03', name: 'THE FORM', cap: 'The beauty is evident. Pure speed. Uncut.', dur: 7 }
+    { n: '01', name: 'THE FIRING ORDER', cap: 'The tool is cold, heavy and yours. The blueprint shows the way.', dur: 4 },
+    { n: '02', name: 'THE RISE', cap: 'Steady hands. The form follows your pace.', dur: 4.5 },
+    { n: '03', name: 'THE FORM', cap: 'Timeless beauty, for a moment or a lifetime.', dur: 7 }
   ];
   var cs = getComputedStyle(document.documentElement);
   var MONO = (cs.getPropertyValue('--sf-font-mono') || 'monospace').trim(), DISP = (cs.getPropertyValue('--sf-font-display') || 'sans-serif').trim();
@@ -165,7 +165,7 @@
   var SCENES = [scene1, scene2, scene4];   // scene3 (the firing order) is no longer used
 
   function size(cv) {
-    var w = Math.max(280, cv.clientWidth), dpr = Math.min(window.devicePixelRatio || 1, innerWidth < 800 ? 1.5 : 2), S = w / LW;
+    var w = Math.max(280, cv.clientWidth), dpr = Math.min(window.devicePixelRatio || 1, innerWidth < 800 || (navigator.hardwareConcurrency || 8) <= 4 ? 1.5 : 2), S = w / LW;
     cv.width = Math.round(w * dpr); cv.height = Math.round(w * LH / LW * dpr);
     var c = cv.getContext('2d'); c.setTransform(dpr * S, 0, 0, dpr * S, 0, 0); return { c: c, S: S };
   }
@@ -205,7 +205,7 @@
     function paintPanel(pn, i, p, fade) {   // only redraws when something changed
       var k = p.toFixed(3) + '|' + fade.toFixed(2) + '|' + rev; if (k === pn.key) return; pn.key = k; draw(pn.cv, pn.info, i, p, fade);
     }
-    var last = 0, paused = false, T = 0, starts = [], total = 0;
+    var last = 0, paused = false, T = 0, starts = [], total = 0, LOW = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
     // the three panels start a little apart (0, 1.2 and 2.4 seconds) and overlap, so none of them waits long with nothing to show
     STEPS.forEach(function (s, i) { starts.push(i * 1.2); total = Math.max(total, i * 1.2 + s.dur); }); total += .6;
     var jump = function (i) { if (stacked) { panels[i].t = 0; panels[i].vis = true; } else T = starts[i] + .001; };
@@ -218,7 +218,8 @@
     panels.forEach(function (pn, i) { paintPanel(pn, i, 0, 1); });   // first paint straight away
     function loop(now) {
       requestAnimationFrame(loop);
-      var dt = Math.min(.05, (now - last) / 1000); last = now;
+      var el = now - last; if (LOW && el < 30) return;   // older phones: about 30 frames a second is plenty, and saves the battery
+      var dt = Math.min(.05, el / 1000); last = now;
       if (document.hidden) return;
       if (stacked) {   // each panel plays once as it comes into view, a little faster than on a wide screen, then holds its last frame
         panels.forEach(function (pn, i) {

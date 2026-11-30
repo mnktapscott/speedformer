@@ -18,6 +18,13 @@
   var LINES_OUT = 4.6, ORANGE_OUT = 5.6;           // the white lines fade, then the orange line fades
   var REVEAL = 5.6, CARRY = 1.8;                   // the picture comes up to full contrast; the next round keeps it that way while it fades out, until it is invisible
 
+  var LOW = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  var RELEASE = 7.2;                                // the page is held still until the first round has played out (the car is fully up by now)
+  var root = document.documentElement, held = false, released = false;
+  function release() {   // lets the page scroll, and shows the scroll cue
+    if (released) return; released = true; held = false; root.classList.remove('hero-hold'); hero.classList.add('released');
+    try { sessionStorage.setItem('sf-held', '1'); } catch (e) {}
+  }
   var prof = null, W = 0, H = 0, dpr = 1, geo = null, T = 0, last = 0, visible = true, running = false;
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var easeIO = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
@@ -30,11 +37,11 @@
 
   // where the render sits on screen (it fills the hero, cropped to fit, centred), so the drawing lands exactly on its pins
   function layout() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, LOW ? 1.5 : 2);
     W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (!prof) return;
-    var k = Math.max(W / prof.w, H / prof.h), ox = (W - prof.w * k) / 2, oy = (H - prof.h * k) / 2;
+    var k = (W < 800 ? Math.min : Math.max)(W / prof.w, H / prof.h), ox = (W - prof.w * k) / 2, oy = (H - prof.h * k) * (W < 800 ? .34 : .5);   // on a phone the picture sits a little above the middle, clear of the button (the same 34% is set in the styles)
     var xs = [], hs = [];
     for (var i = 0; i < prof.cols.length; i++) { xs.push(ox + prof.cols[i][0] * k); hs.push(prof.cols[i][1] * k); }
     geo = { xs: xs, hs: hs, n: xs.length, base: oy + prof.base * k, lw: Math.max(3, prof.pitch * k * .62), k: k, ox: ox };   // a line is as thick as a pin
@@ -66,10 +73,12 @@
 
   function loop(now) {
     requestAnimationFrame(loop);
-    var dt = Math.min(.05, (now - last) / 1000); last = now;
+    var el = now - last; if (LOW && el < 30) return;   // older phones: about 30 frames a second is plenty
+    var dt = Math.min(.05, el / 1000); last = now;
     if (!visible || document.hidden || !geo) return;   // pauses while the hero is off screen
     T += dt; if (T >= CYCLE) T = 0;
     stage(T); frame(T);
+    if (!released && T >= RELEASE) release();
   }
 
   function start() {
@@ -77,6 +86,13 @@
     if (!animate || !geo) { hero.classList.add('bg-in', 'revealed'); return; }   // no motion: the render at full contrast
     var still = /[?&]hero_t=([\d.]+)/.exec(location.search);   // ?hero_t=3.1 shows one frame of the sequence, for checking
     if (still) { hero.classList.add('still'); T = parseFloat(still[1]); stage(T); frame(T); return; }
+    var seen = false; try { seen = sessionStorage.getItem('sf-held') === '1'; } catch (e) {}
+    if (!seen && !location.hash && (window.scrollY || 0) < 4) {   // first visit only: hold the page still while the hero plays once
+      held = true; root.classList.add('hero-hold');
+      setTimeout(release, (RELEASE + 2.5) * 1000);   // a safety net: it always lets go
+      addEventListener('keydown', release, { once: true });   // keyboard users are never held
+      addEventListener('hashchange', release, { once: true });
+    } else setTimeout(release, RELEASE * 1000);
     requestAnimationFrame(function (n) { last = n; loop(n); });
   }
 
