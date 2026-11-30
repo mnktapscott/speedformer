@@ -732,3 +732,50 @@ html.motion .end-screen { scroll-snap-align: start; }
 .how .how-grid .how-frame.on .how-n { background: var(--sf-orange); color: var(--sf-black); }
 .how .how-stills .how-n, .how .how-frame figcaption .how-n { background: #1A1A1A; color: var(--sf-white); }
 .how-count button.on { background: var(--sf-text-on-dark); border-color: var(--sf-text-on-dark); color: var(--sf-black); }
+
+/* Hero: the profile render fills the hero, dim and flat until the line drawing has traced it, then it comes up to full contrast */
+.hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block; }
+/* The dim picture keeps the original flat, low-contrast look, but with black left at black (a tone curve, not a contrast change),
+   so the backdrop never turns grey. The full-contrast copy fades in on top of it for the reveal. */
+.hero-img { background: var(--sf-ink); }
+.hero-bright, .hero-bright picture, .hero-bright img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.hero-bright img { object-fit: cover; object-position: center center; }
+.motion .hero-img img { transform: none !important; }
+.motion .hero-img > picture img { opacity: 0; filter: url(#hero-dim); transition: opacity 1.3s ease; will-change: opacity; }
+.motion .hero.bg-in .hero-img > picture img { opacity: 1; }
+.motion .hero-bright { opacity: 0; transition: opacity 1.5s ease; will-change: opacity; }
+.motion .hero.bg-in.revealed .hero-bright { opacity: 1; }
+.motion .hero.still .hero-img > picture img, .motion .hero.still .hero-bright { transition: none; }
+.hero-img canvas { position: absolute; inset: 0; z-index: 1; }
+/* the lines and the button sit on top of the picture */
+.hero-logo, .hero .strap, .hero-cta { z-index: 2; }
+/* hero text sits high so the car silhouette has the middle of the screen to itself */
+.hero { padding-top: clamp(16px, 2.4vh, 30px); gap: 22px; }
+
+/* hero button and note sit on the left, over the plain face of the block, clear of the nameplate */
+@media (min-width: 801px) {
+  .hero-cta { left: max(var(--sf-gutter), calc((100% - var(--sf-max-width)) / 2 + var(--sf-gutter))); right: auto; align-items: flex-start; text-align: left; }
+  .hero-cta .btn { align-self: flex-start; }
+  .hero-note { justify-content: flex-start; }
+}
+/* the button and note stay on the left at every width, clear of the nameplate */
+.hero-cta { left: max(var(--sf-gutter), calc((100% - var(--sf-max-width)) / 2 + var(--sf-gutter))); right: auto; align-items: flex-start; text-align: left; }
+.hero-cta .btn { align-self: flex-start; }
+.hero-note { justify-content: flex-start; text-align: left; }
+@media (max-width: 640px) { .hero-note { align-items: flex-start; } }
+/* Words are never split: titles shrink to fit the screen instead, and compound words stay together */
+.nb { white-space: nowrap; }
+.chapter-title, .statement, .lead, h1, h2, h3 { overflow-wrap: normal; word-break: normal; hyphens: manual; }
+.chapter-title { font-size: min(var(--sf-size-chapter), calc((100vw - 2 * var(--sf-gutter)) / 9.4)); }
+
+/* The word wall and the "Before the engine" part are one block, one screen tall */
+#form { justify-content: center; }
+#form > .wrap.stack { gap: clamp(14px, 3svh, 30px); }
+#form .wall-row span, #form .wall-row .ast { font-size: clamp(54px, min(15vw, calc((100svh - 81px) * .125)), 240px); }
+.intro-split { margin-top: 0; }
+.intro-piece { margin: 0 0 0 auto; width: min(100%, calc((100svh - 81px) * .46 * 1.85)); aspect-ratio: 1.85 / 1; overflow: hidden; transform: none; }
+.intro-piece img { width: 100%; height: 100%; max-width: none; aspect-ratio: auto; object-fit: cover; object-position: 51% 56%; transform: scale(1.26); transform-origin: 51% 56%; }
+@media (max-width: 800px) {
+  .intro-piece { width: 100%; transform: none; }
+  #form .wall-row span, #form .wall-row .ast { font-size: clamp(48px, min(15vw, calc((100svh - 81px) * .125)), 120px); }
+}

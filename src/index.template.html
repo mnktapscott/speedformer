@@ -15,6 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{{siteUrl}}/">
 <link rel="preload" href="forms.json" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="hero-profile.json" as="fetch" crossorigin="anonymous">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/lexend-giga-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="tokens/speedformer-tokens.css">
@@ -34,7 +35,7 @@
 <main id="main">
 
 <section class="hero sec-black" aria-label="Speedformer">
-  <figure class="hero-img"><canvas id="hero-canvas" aria-hidden="true"></canvas><noscript>{{pic:hero}}</noscript></figure>
+  <figure class="hero-img">{{pic:hero-art}}<span class="hero-bright" aria-hidden="true">{{pic:hero-art}}</span><canvas id="hero-canvas" aria-hidden="true"></canvas><svg class="sr" width="0" height="0" aria-hidden="true" focusable="false"><filter id="hero-dim" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0 .17 .263 .308 .352 .396"/><feFuncG type="table" tableValues="0 .17 .263 .308 .352 .396"/><feFuncB type="table" tableValues="0 .17 .263 .308 .352 .396"/></feComponentTransfer></filter></svg></figure>
   <h1 class="hero-logo"><img src="assets/speedformer-logo-white-on-black.svg" width="1640" height="300" alt="Speedformer"></h1>
   <p class="strap">PURE SPEED. UNCUT.</p>
   <div class="hero-cta">
@@ -97,7 +98,7 @@
         <div data-how-slot></div>
         <figure class="photo">{{pic:detail-wood}}</figure>
         <h3>THE PROCESS</h3>
-        <p>Automotive-grade materials, produced to perfection and worked by your hand. From the ether comes the creation, rising to the occasion.</p>
+        <p><span class="nb">Automotive-grade</span> materials, produced to perfection and worked by your hand. From the ether comes the creation, rising to the occasion.</p>
       </div>
       <div class="how-col">
         <div data-how-slot></div>
@@ -122,7 +123,7 @@
   <div class="wrap stack">
 
     <p class="statement">Beauty in every atom.</p>
-    <p class="lead lead-muted">The highest quality automotive-grade materials, chosen to be touched and enjoyed every day.</p>
+    <p class="lead lead-muted">The highest quality <span class="nb">automotive-grade</span> materials, chosen to be touched and enjoyed every day.</p>
     <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Gallery">
       <ul class="gallery" id="gallery-track" tabindex="0" aria-label="Gallery images, scroll sideways">
         <li class="photo">{{pic:gallery-1}}</li>

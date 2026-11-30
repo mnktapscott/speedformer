@@ -91,7 +91,7 @@ def main():
         nav = '<a href="../">BACK TO SPEEDFORMER</a>' + "".join('<a href="../%s/">%s</a>' % (s, t) for s, t in LEGAL)
         page = render(shell, dict(ctx, title=title.title(), h1=title, body=body, legalNav=nav))
         (DIST / slug / "index.html").write_text(page, encoding="utf-8")
-    for f in ("styles.css", "app.js", "motion.js", "hero-anim.js", "how.js", "forms.json", "favicon.svg"): shutil.copy(ROOT / "src" / f, DIST / f)
+    for f in ("styles.css", "app.js", "motion.js", "hero-anim.js", "how.js", "forms.json", "hero-profile.json", "favicon.svg"): shutil.copy(ROOT / "src" / f, DIST / f)
     for f in (ROOT / "fonts").glob("*"): shutil.copy(f, DIST / "fonts" / f.name)
     shutil.copy(ROOT / "tokens" / "28-11-2026-speedformer-tokens.css", DIST / "tokens" / "speedformer-tokens.css")
     for f in (ROOT / "assets").glob("*.svg"): shutil.copy(f, DIST / "assets" / f.name)

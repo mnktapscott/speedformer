@@ -33,7 +33,7 @@ def sizes_for(name):
     if name.startswith("gallery-"): return "(min-width: 800px) 32vw, 48vw"
     if name.startswith("detail-"): return "(min-width: 800px) 33vw, 100vw"
     if name.startswith("piece-"): return "(min-width: 700px) 33vw, 100vw"
-    if name in ("hero", "material", "obsession", "family"): return "100vw"
+    if name in ("hero", "hero-art", "material", "obsession", "family"): return "100vw"
     return None
 
 # name: (source file, width, height, centre x, centre y, alt text)
@@ -45,7 +45,8 @@ SLOTS = {
     "plate": ("PLATE-01", 1200, 1500, .5, .5, "The Speedformer nameplate on the side of the black block, with its edition number.", False),
     "detail-tool": ("TOOL-02", 1600, 1200, .68, .5, "The aluminium gear-knob tool and its graduated rod, resting beside the block.", False),
     "detail-wood": ("EDGE-01", 1600, 1200, .42, .5, "The rounded edge of the block, its rim, the flush pins at the corner and the nameplate.", False),
-    "detail-pins": ("MACRO-01", 1600, 1200, .5, .5, "A close view of aluminium pin tops forming the roofline of a car.", False),
+    "detail-pins": ("PROFILE-01", 1200, 900, .30, .5, "Side view of the piece: the tips of the aluminium pins draw the profile of a Porsche 911, with the gear-knob tool beside them.", False),
+    "hero-art": ("PROFILE-01", 2400, 1350, .5, .5, "Side view of the piece: the tips of the aluminium pins draw the profile of a Porsche 911, above a black block with a metal nameplate.", True),
     "detail-plate": ("PLATE-01", 1200, 1200, .5, .45, "The Speedformer nameplate.", False),
     "detail-pins-2": ("EDGE-01", 1600, 1000, .5, .5, "The rim of the block with the flush pins at the corner.", False),
     "og": ("HERO-01", 1200, 630, .5, .5, "The Speedformer piece.", False),

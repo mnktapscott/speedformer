@@ -206,15 +206,15 @@
       var k = p.toFixed(3) + '|' + fade.toFixed(2) + '|' + rev; if (k === pn.key) return; pn.key = k; draw(pn.cv, pn.info, i, p, fade);
     }
     var last = 0, paused = false, T = 0, starts = [], total = 0;
-    STEPS.forEach(function (s) { starts.push(total); total += s.dur; }); total += .6;
+    // the three panels start a little apart (0, 1.2 and 2.4 seconds) and overlap, so none of them waits long with nothing to show
+    STEPS.forEach(function (s, i) { starts.push(i * 1.2); total = Math.max(total, i * 1.2 + s.dur); }); total += .6;
     var jump = function (i) { if (stacked) { panels[i].t = 0; panels[i].vis = true; } else T = starts[i] + .001; };
     addEventListener('resize', function () { panels.forEach(function (pn) { pn.info = size(pn.cv); pn.key = ''; }); });
-    var seqVisible = false;
+    var seqVisible = false, seqStarted = false;
     if ('IntersectionObserver' in window) {
       if (stacked) panels.forEach(function (pn) { new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !pn.vis) { pn.t = 0; pn.started = true; } pn.vis = v; }, { threshold: .1, rootMargin: '0px 0px 15% 0px' }).observe(pn.fig); });
-      else new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !seqVisible) T = 0; seqVisible = v; }, { threshold: .25 }).observe(host);
+      else new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !seqStarted) { T = 0; seqStarted = true; } seqVisible = v; }, { threshold: .05 }).observe(host);
     } else { seqVisible = true; panels.forEach(function (pn) { pn.vis = true; pn.started = true; }); }
-    if (!stacked) { host.addEventListener('mouseenter', function () { paused = true; }); host.addEventListener('mouseleave', function () { paused = false; }); host.addEventListener('focusin', function () { paused = true; }); host.addEventListener('focusout', function () { paused = false; }); }
     panels.forEach(function (pn, i) { paintPanel(pn, i, 0, 1); });   // first paint straight away
     function loop(now) {
       requestAnimationFrame(loop);

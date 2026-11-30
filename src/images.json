@@ -203,13 +203,13 @@
     "alt": "The Speedformer nameplate on the side of the black block, with its edition number."
   },
   "detail-pins": {
-    "w": 1600,
-    "h": 1200,
-    "alt": "A close view of aluminium pin tops forming the roofline of a car.",
+    "w": 1200,
+    "h": 900,
+    "alt": "Side view of the piece: the tips of the aluminium pins draw the profile of a Porsche 911, with the gear-knob tool beside them.",
     "widths": [
       480,
       960,
-      1600
+      1200
     ],
     "sizes": "(min-width: 800px) 33vw, 100vw"
   },
@@ -326,5 +326,17 @@
     "w": 1200,
     "h": 630,
     "alt": "The Speedformer piece."
+  },
+  "hero-art": {
+    "w": 2400,
+    "h": 1350,
+    "alt": "Side view of the piece: the tips of the aluminium pins draw the profile of a Porsche 911, above a black block with a metal nameplate.",
+    "widths": [
+      480,
+      960,
+      2400
+    ],
+    "sizes": "100vw",
+    "eager": true
   }
 }
