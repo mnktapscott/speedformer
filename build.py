@@ -10,7 +10,8 @@ import html, json, re, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-DIST = ROOT / "dist"
+THEME = sys.argv[sys.argv.index("--theme") + 1] if "--theme" in sys.argv else ""   # python build.py --theme silver  ->  dist-silver
+DIST = ROOT / ("dist-" + THEME if THEME else "dist")
 cfg = json.loads((ROOT / "site.config.json").read_text(encoding="utf-8"))
 countries = json.loads((ROOT / "src/countries.json").read_text(encoding="utf-8"))
 esc = html.escape
@@ -41,6 +42,11 @@ def render(tpl, ctx):
 
 LEGAL = [("privacy", "PRIVACY POLICY"), ("cookies", "COOKIE POLICY"), ("terms", "TERMS OF USE"), ("accessibility", "ACCESSIBILITY")]   # separate pages, from src/legal/*.html
 
+def apply_silver():
+    """The silver version: every orange accent becomes silver (steel grey on the white How it works drawings, so it stays readable)."""
+    SILVER, STEEL = "#9AA0A8", "#5B6168"
+    for f, new in (("tokens/speedformer-tokens.css", SILVER), ("hero-anim.js", SILVER), ("how.js", STEEL), ("favicon.svg", SILVER)):
+        p = DIST / f; p.write_text(p.read_text(encoding="utf-8").replace("#FF5A1F", new), encoding="utf-8")
 def main():
     DIST.mkdir(exist_ok=True)
     for old in DIST.iterdir(): shutil.rmtree(old) if old.is_dir() else old.unlink()   # clear contents, keep the folder (a preview server may be using it)
@@ -96,6 +102,7 @@ def main():
     site = cfg.get("siteUrl", "").rstrip("/")
     (DIST / "robots.txt").write_text("User-agent: *\nAllow: /\n" + (("Sitemap: %s/sitemap.xml\n" % site) if site else ""))
     if site: (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>%s/</loc></url></urlset>\n' % site)
+    if THEME == "silver": apply_silver()
     print("built", DIST)
 
 def check():

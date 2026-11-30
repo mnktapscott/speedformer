@@ -678,3 +678,19 @@ html.motion .end-screen { scroll-snap-align: start; }
 .material .stack { padding-top: clamp(32px, 4vw, 64px); }
 @media (max-width: 640px) { .material-hero .photo-wide img { aspect-ratio: 4 / 3; } }
 .first-hero .family-photo::after { background: rgba(11, 11, 11, .42); }
+
+/* Intro picture a little larger; the text takes the empty white margin on its left */
+.intro-piece { width: 96%; }
+.intro-lines { width: 24%; }
+.intro-lines .lead { font-size: clamp(17px, 1.75vw, 25px); }
+@media (max-width: 800px) { .intro-piece { width: 100%; } .intro-lines { width: 100%; } .intro-lines .lead { font-size: inherit; } }
+.intro-lines { width: 20%; }
+.intro-lines .lead { font-size: clamp(16px, 1.6vw, 23px); }
+@media (max-width: 800px) { .intro-lines { width: 100%; } .intro-lines .lead { font-size: inherit; } }
+
+/* Intro: text back at its original size; the picture is moved to the right so its empty white left margin no longer wastes space */
+.intro-lines { width: 30%; }
+.intro-lines .lead { font-size: var(--sf-size-lead); }
+.intro-piece { width: 100%; transform: translateX(15%); }
+#form { overflow-x: clip; }
+@media (max-width: 800px) { .intro-lines { width: 100%; } .intro-piece { transform: none; } }
