@@ -10,7 +10,7 @@
     if (q === 'on' || q === 'off') localStorage.setItem('sf-motion', q);
     pref = localStorage.getItem('sf-motion');
   } catch (e) {}
-  var enabled = pref === 'on' ? true : (pref === 'off' ? false : !reduce);   // by default motion follows the visitor's device setting; ?motion=on or ?motion=off overrides it
+  var enabled = pref === 'off' ? false : true;   // the animations are the site: they are on for everyone. A link ending ?motion=off turns them off (and is remembered on that device).
   function addToggle() {
     var host = document.querySelector('.foot-links'); if (!host) return;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'motion-toggle';
