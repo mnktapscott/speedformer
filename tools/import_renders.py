@@ -1,9 +1,9 @@
-"""Turn the placeholder renders in images/renders-placeholder into the site's images (JPEG + WebP) and update src/images.json.
-    python tools/import_renders.py
-When the final Blender renders arrive with the same file names, drop them into images/renders-placeholder and run this again.
+"""Turn the Blender renders into the site's web images (WebP + JPEG, several widths) and update src/images.json.
+    python tools/import_renders.py "C:\path\to\renders_final"
+With no folder given it uses images/renders-final, then images/renders-placeholder. File names: HERO-01.png, MACRO-01.png and so on.
 The studio photo (speedform-studio) is not touched. Needs Pillow.
 """
-import json
+import json, sys
 from pathlib import Path
 from PIL import Image, ImageOps
 
@@ -12,18 +12,34 @@ SRC = ROOT / "images" / "renders-placeholder"
 OUT = ROOT / "images"
 MANIFEST = ROOT / "src" / "images.json"
 
-FINAL = ROOT / "images" / "renders-final"   # final renders with the same file name take priority over the placeholders
+FINAL = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "images" / "renders-final"   # final renders take priority over the placeholders
 def load(n):
     p = FINAL / (n + ".png")
     return Image.open(p if p.exists() else SRC / (n + ".png")).convert("RGB")
+VARIANTS = (480, 960)   # smaller copies for phones and small tiles; the page picks the right one
 def save(im, name):
-    im.save(OUT / (name + ".jpg"), quality=84, optimize=True, progressive=True)
-    im.save(OUT / (name + ".webp"), quality=82, method=6)
+    """Writes name.webp/.jpg at full size plus -480 and -960 copies. Returns the widths made."""
+    w = im.width; widths = []
+    big = w >= 2000   # the biggest pictures get a slightly lower quality: they are soft, photographic and dark
+    for vw in VARIANTS:
+        if vw < w:
+            v = im.resize((vw, round(im.height * vw / w)), Image.LANCZOS)
+            v.save(OUT / ("%s-%d.jpg" % (name, vw)), quality=80, optimize=True, progressive=True)
+            v.save(OUT / ("%s-%d.webp" % (name, vw)), quality=78, method=6); widths.append(vw)
+    im.save(OUT / (name + ".jpg"), quality=78 if big else 80, optimize=True, progressive=True)
+    im.save(OUT / (name + ".webp"), quality=74 if big else 78, method=6)
+    return widths + [w]
+def sizes_for(name):
+    if name.startswith("gallery-"): return "(min-width: 800px) 32vw, 48vw"
+    if name.startswith("detail-"): return "(min-width: 800px) 33vw, 100vw"
+    if name.startswith("piece-"): return "(min-width: 700px) 33vw, 100vw"
+    if name in ("hero", "material", "obsession", "family"): return "100vw"
+    return None
 
 # name: (source file, width, height, centre x, centre y, alt text)
 BLOCK = "a black block with flat aluminium pins"
 SLOTS = {
-    "hero": ("HERO-02", 1600, 2000, .5, .5, "The Speedformer piece: a Porsche 911 form drawn by raised aluminium pins on a black block, lit low from the side.", True),
+    "hero": ("HERO-02", 1000, 1250, .5, .5, "The Speedformer piece: a Porsche 911 form drawn by raised aluminium pins on a black block, lit low from the side.", True),
     "material": ("MACRO-01", 2400, 1050, .5, .5, "A close view of machined aluminium pin tops rising in a curve, in soft focus.", False),
     "obsession": ("MACRO-01", 2400, 1050, .5, .5, "A close view of aluminium pin tops along a roofline.", False),
     "plate": ("PLATE-01", 1200, 1500, .5, .5, "The Speedformer nameplate on the side of the black block, with its edition number.", False),
@@ -57,13 +73,14 @@ def fit(im, w, h, cx, cy): return ImageOps.fit(im, (w, h), Image.LANCZOS, center
 
 manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
 for name, (src, w, h, cx, cy, alt, eager) in SLOTS.items():
-    save(fit(load(src), w, h, cx, cy), name)
+    widths = save(fit(load(src), w, h, cx, cy), name)
     entry = {"w": w, "h": h, "alt": alt}
+    if len(widths) > 1 and sizes_for(name): entry["widths"] = widths; entry["sizes"] = sizes_for(name)
     if eager: entry["eager"] = True
     manifest[name] = entry
     print("wrote", name, "<-", src)
 for i, (src, cx, cy, alt) in enumerate(GALLERY, 1):
-    save(fit(load(src), 1200, 800, cx, cy), "gallery-%d" % i)
-    manifest["gallery-%d" % i] = {"w": 1200, "h": 800, "alt": alt}
+    widths = save(fit(load(src), 1200, 800, cx, cy), "gallery-%d" % i)
+    manifest["gallery-%d" % i] = {"w": 1200, "h": 800, "alt": alt, "widths": widths, "sizes": sizes_for("gallery-%d" % i)}
     print("wrote gallery-%d <- %s" % (i, src))
 MANIFEST.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

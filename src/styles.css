@@ -677,3 +677,4 @@ html.motion .end-screen { scroll-snap-align: start; }
 .material-title { left: 0; right: 0; top: 0; max-width: none; padding-top: clamp(20px, 3.5vw, 56px); }
 .material .stack { padding-top: clamp(32px, 4vw, 64px); }
 @media (max-width: 640px) { .material-hero .photo-wide img { aspect-ratio: 4 / 3; } }
+.first-hero .family-photo::after { background: rgba(11, 11, 11, .42); }

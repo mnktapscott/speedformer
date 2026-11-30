@@ -1,94 +1,201 @@
 {
   "hero": {
-    "w": 1600,
-    "h": 2000,
+    "w": 1000,
+    "h": 1250,
     "alt": "The Speedformer piece: a Porsche 911 form drawn by raised aluminium pins on a black block, lit low from the side.",
+    "widths": [
+      480,
+      960,
+      1000
+    ],
+    "sizes": "100vw",
     "eager": true
   },
   "material": {
     "w": 2400,
     "h": 1050,
-    "alt": "A close view of machined aluminium pin tops rising in a curve, in soft focus."
+    "alt": "A close view of machined aluminium pin tops rising in a curve, in soft focus.",
+    "widths": [
+      480,
+      960,
+      2400
+    ],
+    "sizes": "100vw"
   },
   "obsession": {
     "w": 2400,
     "h": 1050,
-    "alt": "A close view of aluminium pin tops along a roofline."
+    "alt": "A close view of aluminium pin tops along a roofline.",
+    "widths": [
+      480,
+      960,
+      2400
+    ],
+    "sizes": "100vw"
   },
   "gallery-1": {
     "w": 1200,
     "h": 800,
-    "alt": "The Speedformer piece, three-quarter view: a Porsche 911 form in raised aluminium pins."
+    "alt": "The Speedformer piece, three-quarter view: a Porsche 911 form in raised aluminium pins.",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "sizes": "(min-width: 800px) 32vw, 48vw"
   },
   "gallery-2": {
     "w": 1200,
     "h": 800,
-    "alt": "Side view: the tips of the pins draw the profile of a Porsche 911."
+    "alt": "Side view: the tips of the pins draw the profile of a Porsche 911.",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "sizes": "(min-width: 800px) 32vw, 48vw"
   },
   "gallery-3": {
     "w": 1200,
     "h": 800,
-    "alt": "The 1:18 display size beside a credit card for scale."
+    "alt": "The 1:18 display size beside a credit card for scale.",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "sizes": "(min-width: 800px) 32vw, 48vw"
   },
   "gallery-4": {
     "w": 1200,
     "h": 800,
-    "alt": "The gear-knob tool and graduated rod beside the block."
+    "alt": "The gear-knob tool and graduated rod beside the block.",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "sizes": "(min-width: 800px) 32vw, 48vw"
   },
   "gallery-5": {
     "w": 1200,
     "h": 800,
-    "alt": "The rounded edge, the rim and the nameplate."
+    "alt": "The rounded edge, the rim and the nameplate.",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "sizes": "(min-width: 800px) 32vw, 48vw"
   },
   "gallery-6": {
     "w": 1200,
     "h": 800,
-    "alt": "All three sizes together, 1:24, 1:18 and 1:12, with a credit card for scale."
+    "alt": "All three sizes together, 1:24, 1:18 and 1:12, with a credit card for scale.",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "sizes": "(min-width: 800px) 32vw, 48vw"
   },
   "gallery-7": {
     "w": 1200,
     "h": 800,
-    "alt": "Pin tops along the roofline, close up."
+    "alt": "Pin tops along the roofline, close up.",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "sizes": "(min-width: 800px) 32vw, 48vw"
   },
   "gallery-8": {
     "w": 1200,
     "h": 800,
-    "alt": "The 1:24 compact size, a Ferrari Enzo, beside a credit card."
+    "alt": "The 1:24 compact size, a Ferrari Enzo, beside a credit card.",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "sizes": "(min-width: 800px) 32vw, 48vw"
   },
   "gallery-9": {
     "w": 1200,
     "h": 800,
-    "alt": "The Speedformer nameplate with its edition number."
+    "alt": "The Speedformer nameplate with its edition number.",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "sizes": "(min-width: 800px) 32vw, 48vw"
   },
   "gallery-10": {
     "w": 1200,
     "h": 800,
-    "alt": "A plan view of the car in pin tops, from directly above."
+    "alt": "A plan view of the car in pin tops, from directly above.",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "sizes": "(min-width: 800px) 32vw, 48vw"
   },
   "gallery-11": {
     "w": 1200,
     "h": 800,
-    "alt": "The 1:12 luxury size, a Shelby Cobra, beside a credit card."
+    "alt": "The 1:12 luxury size, a Shelby Cobra, beside a credit card.",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "sizes": "(min-width: 800px) 32vw, 48vw"
   },
   "gallery-12": {
     "w": 1200,
     "h": 800,
-    "alt": "The gear-knob tool standing in its corner of the block."
+    "alt": "The gear-knob tool standing in its corner of the block.",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "sizes": "(min-width: 800px) 32vw, 48vw"
   },
   "photo-911": {
     "w": 1200,
     "h": 800,
-    "alt": "A Porsche 911."
+    "alt": "A Porsche 911.",
+    "widths": [
+      480,
+      960,
+      1638
+    ],
+    "sizes": "(min-width: 800px) 32vw, 100vw"
   },
   "photo-enzo": {
     "w": 1200,
     "h": 800,
-    "alt": "A Ferrari Enzo."
+    "alt": "A Ferrari Enzo.",
+    "widths": [
+      480,
+      619
+    ],
+    "sizes": "(min-width: 800px) 32vw, 100vw"
   },
   "photo-gt40": {
     "w": 1200,
     "h": 800,
-    "alt": "A Ford GT40 Mk II."
+    "alt": "A Ford GT40 Mk II.",
+    "widths": [
+      480,
+      960,
+      2400
+    ],
+    "sizes": "(min-width: 800px) 32vw, 100vw"
   },
   "plate": {
     "w": 1200,
@@ -98,32 +205,68 @@
   "detail-pins": {
     "w": 1600,
     "h": 1200,
-    "alt": "A close view of aluminium pin tops forming the roofline of a car."
+    "alt": "A close view of aluminium pin tops forming the roofline of a car.",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "sizes": "(min-width: 800px) 33vw, 100vw"
   },
   "detail-tool": {
     "w": 1600,
     "h": 1200,
-    "alt": "The aluminium gear-knob tool and its graduated rod, resting beside the block."
+    "alt": "The aluminium gear-knob tool and its graduated rod, resting beside the block.",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "sizes": "(min-width: 800px) 33vw, 100vw"
   },
   "detail-wood": {
     "w": 1600,
     "h": 1200,
-    "alt": "The rounded edge of the block, its rim, the flush pins at the corner and the nameplate."
+    "alt": "The rounded edge of the block, its rim, the flush pins at the corner and the nameplate.",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "sizes": "(min-width: 800px) 33vw, 100vw"
   },
   "detail-plate": {
     "w": 1200,
     "h": 1200,
-    "alt": "The Speedformer nameplate."
+    "alt": "The Speedformer nameplate.",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "sizes": "(min-width: 800px) 33vw, 100vw"
   },
   "detail-pins-2": {
     "w": 1600,
     "h": 1000,
-    "alt": "The rim of the block with the flush pins at the corner."
+    "alt": "The rim of the block with the flush pins at the corner.",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "sizes": "(min-width: 800px) 33vw, 100vw"
   },
   "speedform-studio": {
     "w": 1600,
     "h": 1200,
-    "alt": "A designer shaping a full-size clay model of a sports car in a studio, in black and white."
+    "alt": "A designer shaping a full-size clay model of a sports car in a studio, in black and white.",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "sizes": "100vw"
   },
   "wall-car": {
     "w": 774,
@@ -138,22 +281,46 @@
   "piece-911": {
     "w": 1200,
     "h": 800,
-    "alt": "The piece in the 1:18 display size, a Porsche 911, beside a credit card for scale."
+    "alt": "The piece in the 1:18 display size, a Porsche 911, beside a credit card for scale.",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "sizes": "(min-width: 700px) 33vw, 100vw"
   },
   "piece-enzo": {
     "w": 1200,
     "h": 800,
-    "alt": "The piece in the 1:24 compact size, a Ferrari Enzo, beside a credit card for scale."
+    "alt": "The piece in the 1:24 compact size, a Ferrari Enzo, beside a credit card for scale.",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "sizes": "(min-width: 700px) 33vw, 100vw"
   },
   "piece-cobra": {
     "w": 1200,
     "h": 800,
-    "alt": "The piece in the 1:12 luxury size, a Shelby Cobra, beside a credit card for scale."
+    "alt": "The piece in the 1:12 luxury size, a Shelby Cobra, beside a credit card for scale.",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "sizes": "(min-width: 700px) 33vw, 100vw"
   },
   "family": {
     "w": 2400,
     "h": 975,
-    "alt": "All three sizes of the piece side by side: 1:24 compact, 1:18 display and 1:12 luxury, with a credit card for scale."
+    "alt": "All three sizes of the piece side by side: 1:24 compact, 1:18 display and 1:12 luxury, with a credit card for scale.",
+    "widths": [
+      480,
+      960,
+      2400
+    ],
+    "sizes": "100vw"
   },
   "og": {
     "w": 1200,

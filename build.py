@@ -23,11 +23,18 @@ def picture(name):
     d = ROOT / "images"
     if not (d / (name + ".jpg")).exists():
         return '<div class="slot slot-light" role="img" aria-label="Image to come"><span class="slot-label">[IMAGE: %s]</span></div>' % name.upper()
+    load = 'loading="eager" fetchpriority="high"' if s.get("eager") else 'loading="lazy" decoding="async"'
+    widths = s.get("widths") or []
+    def srcset(ext):   # name-480.ext 480w, name-960.ext 960w, name.ext 1200w
+        return ", ".join("images/%s%s.%s %dw" % (name, "" if w == widths[-1] else "-%d" % w, ext, w) for w in widths)
+    have_variants = len(widths) > 1 and all((d / ("%s-%d.jpg" % (name, w))).exists() for w in widths[:-1])
+    if have_variants:
+        sz = s.get("sizes", "100vw")
+        src = '<source type="image/webp" srcset="%s" sizes="%s">' % (srcset("webp"), sz)
+        return '<picture>%s<img src="images/%s.jpg" srcset="%s" sizes="%s" width="%d" height="%d" alt="%s" %s></picture>' % (src, name, srcset("jpg"), sz, s["w"], s["h"], esc(s["alt"], quote=True), load)
     src = ""
     if (d / (name + ".webp")).exists(): src = '<source type="image/webp" srcset="images/%s.webp">' % name
-    load = 'loading="eager" fetchpriority="high"' if s.get("eager") else 'loading="lazy" decoding="async"'
     return '<picture>%s<img src="images/%s.jpg" width="%d" height="%d" alt="%s" %s></picture>' % (src, name, s["w"], s["h"], esc(s["alt"], quote=True), load)
-
 def render(tpl, ctx):
     tpl = re.sub(r"\{\{pic:([\w-]+)\}\}", lambda m: picture(m.group(1)), tpl)
     return re.sub(r"\{\{(\w+)\}\}", lambda m: str(ctx[m.group(1)]) if m.group(1) in ctx else m.group(0), tpl)
