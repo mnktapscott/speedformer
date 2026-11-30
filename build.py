@@ -56,12 +56,26 @@ def main():
            "base-uri 'none'; form-action 'self'; upgrade-insecure-requests" % connect)
     marquee = "".join("<span>PURE SPEED · UNCUT · NO COMEDOWN ·</span>" for _ in range(8))   # eight copies: two identical halves for a seamless loop
     cars = json.loads((ROOT / "src/cars.json").read_text(encoding="utf-8"))
-    car_cards = "\n".join(
-        '      <li class="car"><figure class="car-photo">%s</figure><div class="car-body"><h3>%s</h3><a class="btn btn-small" href="#collect" data-popup>GET THE FIRING ORDER</a></div></li>'
-        % (picture("photo-" + c["id"]), esc(c["name"])) for c in cars)
-    strip = "".join('<figure>%s<figcaption>%s</figcaption></figure>' % (picture("photo-" + c["id"]), esc(c["name"])) for c in cars * 3)
-    phone_names = ["piece-911", "gallery-1", "piece-enzo", "gallery-2", "piece-cobra", "gallery-3", "gallery-4", "piece-911", "gallery-5", "gallery-6", "piece-enzo", "piece-cobra"]
-    phone = "".join("<div>%s</div>" % picture(n) for n in phone_names)
+    car_cards = "\n".join(   # the car pictures are silver on white; the name is real text underneath
+        '      <li class="car"><figure class="car-photo">%s</figure><h3>%s</h3><a class="car-link" href="#collect" data-popup>GET THE FIRING ORDER</a></li>'
+        % (picture(c["img"]), esc(c["name"])) for c in cars)
+    # the last card: one orange line in the shape of the 911 (the same measured outline as the hero), to request the next car
+    prof = json.loads((ROOT / "src/hero-profile.json").read_text(encoding="utf-8"))
+    hs = prof["h_px"]; pw = (len(hs) - 1) * prof["step"]; top = max(hs)
+    VW, VH = round(pw / .8), round(pw / .8 / 2); ox = (VW - pw) / 2; base = VH * .86
+    pts = " ".join("%s%.1f %.1f" % ("M" if i == 0 else "L", ox + i * prof["step"], base - h) for i, h in enumerate(hs))
+    line = '<svg class="car-line" viewBox="0 0 %d %d" role="img" aria-label="One orange line in the shape of a Porsche 911"><path d="%s"/></svg>' % (VW, VH, pts)
+    car_cards += '\n      <li class="car car-more"><figure class="car-photo">%s</figure><h3>Another line</h3><a class="car-link" href="#collect" data-popup>REQUEST A CAR</a></li>' % line
+    car_cards += '\n      <li class="car car-spacer" aria-hidden="true"></li>' * ((-(len(cars) + 1)) % 3)   # fill the last column so a loop of copies lines up
+    strip = ""
+    # the phone: mostly cars from the range (white tiles), a few pin pictures (black tiles)
+    phone_cars = [c["img"] for c in cars]
+    pins = {1: "gallery-1", 5: "piece-911", 9: "gallery-2"}   # tile number -> pin picture; every other tile is a car
+    order = [0, 7, 14, 21, 28, 35, 3, 10, 17, 24, 31, 38]
+    ci = iter(order); tiles = []
+    for t in range(12):
+        tiles.append('<div class="pin">%s</div>' % picture(pins[t]) if t in pins else '<div class="car-tile">%s</div>' % picture(phone_cars[next(ci)]))
+    phone = "".join(tiles)
     insta = cfg.get("instagramUrl") or "#concours"
     import hashlib   # cache-busting version for css/js so browsers always load the latest
     ver = hashlib.md5(b''.join((ROOT / 'src' / f).read_bytes() for f in ('styles.css', 'app.js', 'motion.js', 'hero-anim.js', 'how.js'))).hexdigest()[:8]

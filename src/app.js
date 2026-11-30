@@ -122,3 +122,47 @@
     });
   }
 })();
+/* The car library drifts sideways on its own, slowly and in a loop. Hover, touch or the arrows take over; it carries on after a pause.
+   A second copy of the cars follows the first, so the end joins the start without a jump. */
+(function () {
+  function setup() {
+  var box = document.getElementById('cars-scroll'); if (!box) return;
+  var items = Array.prototype.slice.call(box.children), n = items.length;
+  var popups = box.querySelectorAll('[data-popup]');
+  var motion = document.documentElement.classList.contains('motion');   // motion.js already leaves it off for visitors who prefer reduced motion
+  if (motion) {
+    items.forEach(function (li) {   // the copy: hidden from screen readers and the tab key; its links open the same pop-up
+      var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true');
+      Array.prototype.forEach.call(c.querySelectorAll('a'), function (a, k) { a.setAttribute('tabindex', '-1'); a.addEventListener('click', function (e) { e.preventDefault(); var o = li.querySelectorAll('a')[k]; if (o) o.click(); }); });
+      box.appendChild(c);
+    });
+  }
+  var period = function () { return motion ? box.children[n].offsetLeft - box.children[0].offsetLeft : 0; };
+  var pos = 0, lastSet = 0, hold = 0, hover = false, visible = true, last = 0, SPEED = 26;   // pixels a second
+  function wrap() { var p = period(); if (p > 0) { while (pos >= p) pos -= p; while (pos < 0) pos += p; } }
+  document.querySelectorAll('[data-cars]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var d = parseInt(b.getAttribute('data-cars'), 10) * box.clientWidth * .8; hold = 2.5;
+      box.scrollBy({ left: d, behavior: motion ? 'smooth' : 'auto' });
+    });
+  });
+  if (!motion) return;
+  box.addEventListener('mouseenter', function () { hover = true; }); box.addEventListener('mouseleave', function () { hover = false; });
+  box.addEventListener('focusin', function () { hover = true; }); box.addEventListener('focusout', function () { hover = false; });
+  ['touchstart', 'wheel', 'pointerdown'].forEach(function (ev) { box.addEventListener(ev, function () { hold = 2.5; }, { passive: true }); });
+  box.addEventListener('scroll', function () {   // someone moved it by hand: carry on from where they left it
+    if (Math.abs(box.scrollLeft - lastSet) > 2) { pos = box.scrollLeft; hold = 2.5; }
+    var p = period(); if (p > 0 && box.scrollLeft >= p) { box.scrollLeft -= p; pos = box.scrollLeft; lastSet = box.scrollLeft; }
+  }, { passive: true });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(box);
+  function tick(now) {
+    requestAnimationFrame(tick); var dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (!visible || document.hidden) return;
+    if (hold > 0) { hold -= dt; if (hold <= 0) pos = box.scrollLeft; return; }
+    if (hover) return;
+    pos += SPEED * dt; wrap(); box.scrollLeft = pos; lastSet = box.scrollLeft;
+  }
+  requestAnimationFrame(function (n0) { last = n0; tick(n0); });
+  }
+  if (document.readyState === 'complete') setup(); else window.addEventListener('load', setup);   // after motion.js has decided whether motion is on
+})();

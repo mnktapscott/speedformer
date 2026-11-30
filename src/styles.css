@@ -773,9 +773,91 @@ html.motion .end-screen { scroll-snap-align: start; }
 #form > .wrap.stack { gap: clamp(14px, 3svh, 30px); }
 #form .wall-row span, #form .wall-row .ast { font-size: clamp(54px, min(15vw, calc((100svh - 81px) * .125)), 240px); }
 .intro-split { margin-top: 0; }
-.intro-piece { margin: 0 0 0 auto; width: min(100%, calc((100svh - 81px) * .46 * 1.85)); aspect-ratio: 1.85 / 1; overflow: hidden; transform: none; }
-.intro-piece img { width: 100%; height: 100%; max-width: none; aspect-ratio: auto; object-fit: cover; object-position: 51% 56%; transform: scale(1.26); transform-origin: 51% 56%; }
+.intro-piece { margin: 0 0 0 auto; width: min(64%, calc((100svh - 81px) * .46 * 1.85)); aspect-ratio: 1.85 / 1; overflow: hidden; transform: none; }
+.intro-piece img { width: 100%; height: 100%; max-width: none; aspect-ratio: auto; object-fit: cover; object-position: 50% 50%; transform: scale(1.04); transform-origin: 50% 50%; }
 @media (max-width: 800px) {
   .intro-piece { width: 100%; transform: none; }
   #form .wall-row span, #form .wall-row .ast { font-size: clamp(48px, min(15vw, calc((100svh - 81px) * .125)), 120px); }
 }
+/* THE FIRST CUT fits one screen: the title sits on the picture with the statement, and the picture takes the space left over */
+@media (min-width: 801px) {
+  .first-cut { padding-top: 0; display: flex; flex-direction: column; }
+  .first-cut .first-hero { flex: 1 1 auto; min-height: 340px; position: relative; }
+  .first-cut .first-hero .family-photo { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .first-cut .first-hero .family-photo picture, .first-cut .first-hero .family-photo img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; display: block; }
+  .first-cut .first-hero-text { padding-top: clamp(16px, 3svh, 36px); }
+  .first-cut .first-hero-text .stack { gap: clamp(6px, 1.4svh, 12px); }
+  .first-cut .first-hero-text .chapter-title { font-size: min(var(--sf-size-chapter), calc((100vw - 2 * var(--sf-gutter)) / 9.4), 7.2svh); }
+  .first-cut .first-below { padding-top: clamp(16px, 3svh, 32px); gap: clamp(12px, 2svh, 24px); }
+}
+/* the three sizes are centred under the picture, in line with the button */
+.sizes li { align-items: center; text-align: center; }
+.sizes p { text-align: center; }
+/* DISCREET DELIVERY: a black title band, the photograph, then the six contents in one line on black */
+#delivered { padding-block: 0; justify-content: flex-start; }
+#delivered .deliver-head { padding-block: clamp(14px, 2.6svh, 28px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 32px; }
+#delivered .deliver-head .statement { margin: 0; font-size: clamp(18px, 2vw, 28px); }
+#delivered .deliver-head .chapter-title { font-size: min(var(--sf-size-chapter), calc((100vw - 2 * var(--sf-gutter)) / 9.4), 7svh); }
+#delivered .deliver-photo { position: relative; margin: 0; flex: 1 1 auto; min-height: 260px; }
+#delivered .deliver-photo picture, #delivered .deliver-photo img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 58%; aspect-ratio: auto; }
+#delivered .deliver-list { padding-block: clamp(14px, 2.6svh, 28px); }
+#delivered .box-list { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px 24px; }
+#delivered .box-list li { padding-top: 14px; }
+#delivered .box-list .ico { width: 34px; height: 34px; margin-bottom: 10px; }
+#delivered .box-list h3 { font-size: 11px; letter-spacing: .2em; margin-bottom: 6px; }
+#delivered .box-list p { font-size: 13px; line-height: 1.4; }
+@media (max-width: 1100px) { #delivered .box-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 800px) { #delivered .deliver-photo { min-height: 0; aspect-ratio: 16 / 9; flex: none; } #delivered .box-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* DISCREET DELIVERY, whole picture: it fills the section, and the title and contents sit on see-through dark bands over it */
+@media (min-width: 801px) {
+  #delivered { position: relative; }
+  #delivered .deliver-photo { position: absolute; inset: 0; min-height: 0; }
+  #delivered .deliver-photo img { object-position: 50% 50%; }
+  #delivered .deliver-head, #delivered .deliver-list { position: relative; z-index: 1; width: 100%; max-width: none; margin: 0; padding-inline: max(var(--sf-gutter), calc((100% - var(--sf-max-width)) / 2 + var(--sf-gutter))); background: rgba(11, 11, 11, .68); }
+  #delivered .deliver-list { margin-top: auto; }
+}@media (min-width: 801px) { #delivered .deliver-list { background: rgba(11, 11, 11, .8); } #delivered .deliver-head { background: rgba(11, 11, 11, .6); } }
+/* The library: every car form as a silver-on-white picture with its name as real text, three high, scrolling sideways */
+.cars-wrap { position: relative; }
+.cars { display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, auto); grid-auto-columns: clamp(150px, 22svh, 220px); gap: clamp(6px, 1.4svh, 14px) clamp(16px, 2vw, 32px); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: thin; padding: 0 0 10px; align-items: start; }
+.car { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; scroll-snap-align: start; }
+.car-photo { margin: 0; background: #fff; width: 100%; }
+.car-photo img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; display: block; }
+.car h3 { margin: 0; font-family: var(--sf-font-display); font-weight: 400; font-size: clamp(9px, 1.05svh, 11px); letter-spacing: .14em; text-transform: uppercase; line-height: 1.3; }
+.car-link { font-family: var(--sf-font-display); font-size: 8px; letter-spacing: .2em; color: var(--sf-graphite); text-decoration: underline; text-underline-offset: 3px; }
+.car-link:hover { color: var(--sf-black); }
+.cars-btn { position: absolute; top: 40%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--sf-black); color: var(--sf-white); font-size: 26px; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 3px; }
+.cars-prev { left: -8px; } .cars-next { right: -8px; }
+.cars-btn:hover { background: var(--sf-orange); color: var(--sf-black); }
+@media (max-width: 800px) { .cars { grid-template-rows: repeat(2, auto); grid-auto-columns: 42vw; gap: 10px 14px; } .car h3 { font-size: 9px; } .cars-btn { width: 34px; height: 34px; top: 34%; } .cars-prev { left: -4px; } .cars-next { right: -4px; } }
+@media (prefers-reduced-motion: reduce) { .cars { scroll-behavior: auto; } }
+
+/* The phone: mostly car pictures on white, a few of the pin pictures on black */
+.p-grid > div.car-tile { background: #fff; box-shadow: inset 0 0 0 1px var(--sf-line-light); display: grid; place-items: center; }
+.p-grid .car-tile img { object-fit: contain; width: 94%; height: auto; }
+.cars { grid-template-columns: none; }
+
+/* the library fits one screen on a wide display: tighter spacing, and the sign-up on one row */
+@media (min-width: 801px) {
+  #library { padding-block: clamp(14px, 2.4svh, 28px); }
+  #library > .wrap.stack { gap: clamp(8px, 1.6svh, 18px); }
+  #library .chapter-title { font-size: min(var(--sf-size-chapter), calc((100vw - 2 * var(--sf-gutter)) / 9.4), 6.5svh); }
+  #library .statement { font-size: clamp(20px, 3.4svh, 34px); margin: 0; }
+  #library .lead { font-size: clamp(14px, 1.8svh, 18px); margin: 0; }
+  .cars { grid-auto-columns: clamp(140px, 19svh, 210px); }
+  #library .alert { max-width: none; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: 6px 20px; padding-top: clamp(10px, 1.8svh, 20px); }
+  #library .alert-title { grid-column: 1 / -1; font-size: 12px; }
+  #library .alert .fine { grid-column: 1 / -1; font-size: 11px; margin: 0; }
+  #library .alert .status { grid-column: 1 / -1; }
+}
+@media (min-width: 801px) { .cars { grid-auto-columns: clamp(128px, 16svh, 200px); padding-bottom: 4px; } #library .car-photo img { aspect-ratio: 2.3 / 1; } }
+
+.car-link { white-space: nowrap; letter-spacing: .12em; }
+@media (min-width: 801px) { .cars { grid-auto-columns: clamp(136px, 15svh, 190px); } #library .car-photo img { aspect-ratio: 2 / 1; } #library .chapter-title { font-size: min(var(--sf-size-chapter), calc((100vw - 2 * var(--sf-gutter)) / 9.4), 5.5svh); } #library .cars { row-gap: 4px; } }
+
+.cars { scroll-snap-type: none; }
+.car-spacer { visibility: hidden; }
+
+.car-line { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; fill: none; stroke: var(--sf-orange); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+#library .car-photo .car-line { aspect-ratio: 2 / 1; }
+
+.car-line path { vector-effect: non-scaling-stroke; stroke-width: 2.4px; }

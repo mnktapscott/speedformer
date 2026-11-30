@@ -338,5 +338,216 @@
     ],
     "sizes": "100vw",
     "eager": true
+  },
+  "delivery": {
+    "w": 1024,
+    "h": 576,
+    "alt": "The Speedformer box open on a dark surface: the piece inside, with the spec sheet, the logbook, the owner's card and the gear-knob tool laid out in front.",
+    "widths": [
+      480,
+      960,
+      1024
+    ],
+    "sizes": "100vw"
+  },
+  "car-mercedes-benz-300-sl-gullwing": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Mercedes-Benz 300 SL Gullwing in side view, in silver on white."
+  },
+  "car-jaguar-e-type": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Jaguar E-Type in side view, in silver on white."
+  },
+  "car-aston-martin-db5": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Aston Martin DB5 in side view, in silver on white."
+  },
+  "car-lamborghini-miura": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Lamborghini Miura in side view, in silver on white."
+  },
+  "car-porsche-356-speedster": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Porsche 356 Speedster in side view, in silver on white."
+  },
+  "car-ferrari-250-gto": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Ferrari 250 GTO in side view, in silver on white."
+  },
+  "car-shelby-cobra-427": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Shelby Cobra 427 in side view, in silver on white."
+  },
+  "car-citroen-ds": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Citroën DS in side view, in silver on white."
+  },
+  "car-toyota-2000gt": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Toyota 2000GT in side view, in silver on white."
+  },
+  "car-ford-mustang-fastback-1967": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Ford Mustang Fastback 1967 in side view, in silver on white."
+  },
+  "car-porsche-911": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Porsche 911 in side view, in silver on white."
+  },
+  "car-lamborghini-countach": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Lamborghini Countach in side view, in silver on white."
+  },
+  "car-ferrari-f40": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Ferrari F40 in side view, in silver on white."
+  },
+  "car-ferrari-testarossa": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Ferrari Testarossa in side view, in silver on white."
+  },
+  "car-lamborghini-diablo": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Lamborghini Diablo in side view, in silver on white."
+  },
+  "car-mclaren-f1": {
+    "w": 540,
+    "h": 270,
+    "alt": "A McLaren F1 in side view, in silver on white."
+  },
+  "car-lancia-stratos": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Lancia Stratos in side view, in silver on white."
+  },
+  "car-audi-sport-quattro": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Audi Sport Quattro in side view, in silver on white."
+  },
+  "car-honda-nsx": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Honda NSX in side view, in silver on white."
+  },
+  "car-delorean-dmc-12": {
+    "w": 540,
+    "h": 270,
+    "alt": "A DeLorean DMC-12 in side view, in silver on white."
+  },
+  "car-ford-gt40-mk-ii": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Ford GT40 Mk II in side view, in silver on white."
+  },
+  "car-ferrari-enzo": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Ferrari Enzo in side view, in silver on white."
+  },
+  "car-porsche-carrera-gt": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Porsche Carrera GT in side view, in silver on white."
+  },
+  "car-bugatti-veyron": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Bugatti Veyron in side view, in silver on white."
+  },
+  "car-bugatti-chiron": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Bugatti Chiron in side view, in silver on white."
+  },
+  "car-pagani-zonda": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Pagani Zonda in side view, in silver on white."
+  },
+  "car-mclaren-p1": {
+    "w": 540,
+    "h": 270,
+    "alt": "A McLaren P1 in side view, in silver on white."
+  },
+  "car-porsche-918-spyder": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Porsche 918 Spyder in side view, in silver on white."
+  },
+  "car-ferrari-laferrari": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Ferrari LaFerrari in side view, in silver on white."
+  },
+  "car-nissan-skyline-gt-r-r34": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Nissan Skyline GT-R R34 in side view, in silver on white."
+  },
+  "car-porsche-917": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Porsche 917 in side view, in silver on white."
+  },
+  "car-chevrolet-corvette-stingray-c2": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Chevrolet Corvette Stingray C2 in side view, in silver on white."
+  },
+  "car-ford-f100": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Ford F100 in side view, in silver on white."
+  },
+  "car-meyers-manx": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Meyers Manx in side view, in silver on white."
+  },
+  "car-mini-moke": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Mini Moke in side view, in silver on white."
+  },
+  "car-land-rover-defender": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Land Rover Defender in side view, in silver on white."
+  },
+  "car-volkswagen-beetle": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Volkswagen Beetle in side view, in silver on white."
+  },
+  "car-fiat-500": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Fiat 500 in side view, in silver on white."
+  },
+  "car-mini-cooper": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Mini Cooper in side view, in silver on white."
+  },
+  "car-mercedes-benz-g-class": {
+    "w": 540,
+    "h": 270,
+    "alt": "A Mercedes-Benz G-Class in side view, in silver on white."
   }
 }

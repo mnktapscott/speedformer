@@ -138,7 +138,7 @@
     var bx = SX, by = 400, bh = 44, n = 88, lw = 1.5 / S, i, step = SW / n, base = by;
     c.globalAlpha = al; c.strokeStyle = LINE; c.lineWidth = lw; rectP(c, bx, by, SW, bh, easeIO(rng(p, 0, .1)));
     if (!form) return;
-    var P = form.p, hts = [];
+    var P = form.p.slice().reverse(), hts = [];   // mirrored so the car faces the same way as in the hero render
     for (i = 0; i < n; i++) { var pos = (i + .5) / n * (P.length - 1), a = Math.floor(pos), b = Math.min(P.length - 1, a + 1), t = pos - a; hts.push(Math.max(3, (P[a] * (1 - t) + P[b] * t) * SW)); }
     c.strokeStyle = LINE; c.lineWidth = Math.max(1.6 / S, step * .36); c.lineCap = 'round';
     for (i = 0; i < n; i++) {
