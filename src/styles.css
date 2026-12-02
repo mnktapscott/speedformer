@@ -1542,6 +1542,16 @@ html:not(.motion) .hero-img > picture img { filter: url(#hero-lift); }
 #material .material-title .bar { margin-inline: 0; }
 @media (min-width: 801px) { #material .material-title .chapter-title { line-height: 1.08; } }
 
+/* ---- GALLERY on wide screens: twelve tiles, four across and three down, filling the whole screen.
+   Each starts on a different picture (1 to 12) and keeps the slow fade to another. Phones keep their ten. ---- */
+.tile-web { display: none; }
+@media (min-width: 801px) {
+  #gallery { padding-block: clamp(14px, 2.4svh, 26px); justify-content: center; }
+  #gallery .tile-more, #gallery .tile-web { display: block; }
+  #gallery .tiles { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); gap: clamp(8px, 1vw, 14px); height: calc(100svh - var(--head, 90px) - 2 * clamp(14px, 2.4svh, 26px)); }
+  #gallery .tile { aspect-ratio: auto; min-height: 0; }
+}
+
 /* ---- THE FIRST CUT: the price table. One column per size (scale and dimensions at the top), one row per material. ---- */
 .price-table { width: 100%; max-width: 820px; margin: 0 auto; border-collapse: collapse; font-family: var(--sf-font-display); color: var(--sf-text-on-dark); }
 .price-table th, .price-table td { padding: clamp(8px, 1.3svh, 14px) 8px; text-align: center; font-weight: 400; border-bottom: 1px solid var(--sf-line-dark); }
