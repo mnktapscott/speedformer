@@ -212,7 +212,9 @@
     addEventListener('resize', function () { panels.forEach(function (pn) { pn.info = size(pn.cv); pn.key = ''; }); });
     var seqVisible = false, seqStarted = false;
     if ('IntersectionObserver' in window) {
-      if (stacked) panels.forEach(function (pn) { new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !pn.vis) { pn.t = 0; pn.started = true; } pn.vis = v; }, { threshold: .1, rootMargin: '0px 0px 15% 0px' }).observe(pn.fig); });
+      // phones: the steps sit side by side in a swipe row, so the next one peeks in at the edge. A step only counts as seen when
+      // most of it is on screen, so it never plays out unseen at the edge, and it plays again each time it is swiped back into view.
+      if (stacked) panels.forEach(function (pn) { new IntersectionObserver(function (es) { var v = es[0].isIntersecting && es[0].intersectionRatio >= .55; if (v && !pn.vis) { pn.t = 0; pn.started = true; } pn.vis = v; }, { threshold: [0, .55, .8] }).observe(pn.fig); });
       else new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !seqStarted) { T = 0; seqStarted = true; } seqVisible = v; }, { threshold: .05 }).observe(host);
     } else { seqVisible = true; panels.forEach(function (pn) { pn.vis = true; pn.started = true; }); }
     panels.forEach(function (pn, i) { paintPanel(pn, i, 0, 1); });   // first paint straight away

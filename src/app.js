@@ -242,3 +242,17 @@
   }
   if (document.readyState === 'complete') setup(); else addEventListener('load', setup);
 })();
+
+/* The Vault's car pictures slide in sideways, so waiting for each one to reach the screen makes them pop in late.
+   They are fetched together, in the background, at the visitor's first scroll: several screens before The Vault,
+   but not on the opening screen, so the hero loads with nothing competing and a quick look costs no extra data. */
+(function () {
+  var done = false;
+  function go() {
+    if (done) return; done = true;
+    removeEventListener('scroll', go); removeEventListener('touchstart', go); removeEventListener('keydown', go);
+    document.querySelectorAll('img[data-early]').forEach(function (im) { im.loading = 'eager'; });
+  }
+  if (scrollY > 0) go();
+  addEventListener('scroll', go, { passive: true }); addEventListener('touchstart', go, { passive: true }); addEventListener('keydown', go);
+})();

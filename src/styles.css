@@ -1310,9 +1310,10 @@ html:not(.motion) .car-row-wrap { overflow-x: auto; }
 }
 /* SHORTER PHONES (about 667px tall): the same blocks, a little tighter, so they still fit one screen */
 @media (max-width: 800px) and (max-height: 760px) {
-  #speedform .triple { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  #speedform .block h3 { font-size: 9px; letter-spacing: .14em; }
-  #speedform .block p { font-size: 12px; line-height: 1.3; }
+  #speedform .triple { grid-template-columns: 1fr; gap: 0; }
+  #speedform .block { padding-block: 16px; }
+  #speedform .block h3 { font-size: 10px; letter-spacing: .2em; margin-bottom: 6px; }
+  #speedform .block p { font-size: 14px; line-height: 1.3; }
   #speedform .pure-text .lead { font-size: 16px; line-height: 1.3; }
   #speedform .pure-text { gap: 12px; padding-block: 14px; }
   .first-cut .first-hero .family-photo img { height: 29svh; }
@@ -1508,3 +1509,34 @@ html:not(.motion) .hero-img > picture img { filter: url(#hero-lift); }
   #concours .p-grid .car-tile img { width: 92%; }
 }
 @media (max-width: 800px) and (max-height: 700px) { #concours .phone { --pw: clamp(84px, 15svh, 140px); } }
+
+/* ---- PHONES: CONCOURS without the iPhone. The 911 large across the top, Enzo and Cobra side by side beneath,
+   filling the screen, and the orange Instagram button at the bottom of the block ---- */
+@media (max-width: 800px) {
+  #concours .phone-stage { display: none; }
+  #concours { height: calc(100svh - var(--head, 81px)); height: calc(100dvh - var(--head, 81px)); overflow: hidden; }
+  #concours .concours-grid { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; gap: 12px; padding-bottom: 16px; }
+  #concours .concours-grid > .stack { display: contents; }
+  #concours .chapter { order: 1; }
+  #concours .statement { order: 2; margin: 0; }
+  #concours .lead { order: 3; margin: 0; margin-top: -8px; }
+  #concours .pieces { order: 4; flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 3fr 2fr; gap: 10px; margin: 4px 0 0; }
+  #concours .pieces li:first-child { grid-column: 1 / -1; }
+  #concours .pieces li, #concours .pieces figure { min-height: 0; height: 100%; margin: 0; }
+  #concours .pieces figure { display: flex; flex-direction: column; gap: 6px; }
+  #concours .pieces picture { flex: 1 1 auto; min-height: 0; display: block; }
+  #concours .pieces img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #concours .pieces figcaption { font-size: 9px; letter-spacing: .16em; flex: none; }
+  #concours .cta-pair { order: 5; margin-top: 2px; }
+  #concours .btn-ig { width: 100%; justify-content: center; }
+}
+
+/* ---- PHONES: BE THE FIRST, the "It costs nothing" line is easier to read ---- */
+@media (max-width: 800px) { #collect .collect-note { font-size: 16px; line-height: 1.4; } }
+@media (max-width: 800px) and (max-height: 700px) { #collect .collect-note { font-size: 14px; line-height: 1.35; } }
+
+/* ---- PHONES: THE FIRST CUT shows the whole picture, edge to edge, nothing cropped at the sides ---- */
+@media (max-width: 800px) {
+  .first-cut .first-hero .family-photo img,
+  .first-cut .first-hero .family-photo picture { width: 100%; height: auto; aspect-ratio: 2400 / 975; object-fit: contain; }
+}

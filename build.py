@@ -18,13 +18,14 @@ esc = html.escape
 
 images = json.loads((ROOT / "src/images.json").read_text(encoding="utf-8"))
 
-def picture(name):
-    """<picture> with WebP and JPEG from images/. Falls back to a labelled neutral panel if the image does not exist yet."""
+def picture(name, early=False):
+    """<picture> with WebP and JPEG from images/. Falls back to a labelled neutral panel if the image does not exist yet.
+    early=True: fetched straight away but behind everything else (for small pictures that slide in sideways, which lazy loading would only fetch at the last moment)."""
     s = images[name]
     d = ROOT / "images"
     if not (d / (name + ".jpg")).exists():
         return '<div class="slot slot-light" role="img" aria-label="Image to come"><span class="slot-label">[IMAGE: %s]</span></div>' % name.upper()
-    load = 'loading="eager" fetchpriority="high"' if s.get("eager") else 'loading="lazy" decoding="async"'
+    load = 'loading="eager" fetchpriority="high"' if s.get("eager") else 'loading="lazy" fetchpriority="low" decoding="async" data-early' if early else 'loading="lazy" decoding="async"'
     widths = s.get("widths") or []
     def srcset(ext):   # name-480.ext 480w, name-960.ext 960w, name.ext 1200w
         return ", ".join("images/%s%s.%s %dw" % (name, "" if w == widths[-1] else "-%d" % w, ext, w) for w in widths)
@@ -54,6 +55,40 @@ def minify_css(css):
     css = re.sub(r"\s*([{};])\s*", r"\1", css)
     css = re.sub(r";}", "}", css)
     return css.strip() + "\n"
+def slim_svg(svg):
+    """A smaller copy of an SVG for the site. The master files keep their full detail, and the shape is the same.
+    Each point is kept to a tenth of a unit (far below a pixel, even on a phone screen) and written as a short step from
+    the point before it rather than as a full position. Steps are measured between the rounded points, so the small
+    roundings never add up along the outline. Paths that use anything other than M, L, Q and Z are left as they are."""
+    def fmt(v):
+        s = ("%.1f" % v).rstrip("0").rstrip(".")
+        if s in ("-0", ""): s = "0"
+        return "." + s[2:] if s.startswith("0.") else "-." + s[3:] if s.startswith("-0.") else s
+    def join(nums):   # numbers separated only where the browser needs it
+        out = ""
+        for n in nums:
+            if out and not n.startswith("-") and not (n.startswith(".") and "." in out.rsplit(" ", 1)[-1].lstrip("-").split("-")[-1]): out += " "
+            out += n
+        return out
+    def path(m):
+        d = m.group(2)
+        if re.search(r"[^MLQZmlqz0-9.,\s-]", d) or re.search(r"[mlqz]", d): return m.group(0)
+        toks = re.findall(r"[MLQZ]|-?\d*\.?\d+", d)
+        out, i, cur, start, cmd = [], 0, (0, 0), (0, 0), None
+        r = lambda v: round(float(v) * 10)   # tenths, as whole numbers, so the steps are exact
+        while i < len(toks):
+            t = toks[i]
+            if t in "MLQZ": cmd = t; i += 1
+            if cmd == "Z": out.append("z"); cur = start; cmd = None; continue
+            n = 2 if cmd in "ML" else 4
+            pts = [r(x) for x in toks[i:i + n]]; i += n
+            steps = []
+            for k in range(0, n, 2): steps += [fmt((pts[k] - cur[0]) / 10), fmt((pts[k + 1] - cur[1]) / 10)]
+            out.append(cmd.lower() + join(steps))
+            cur = (pts[-2], pts[-1])
+            if cmd == "M": start = cur; cmd = "L"   # numbers straight after a move are lines
+        return m.group(1) + "".join(out) + m.group(3)
+    return re.sub(r'(\sd=")([^"]*)(")', path, svg)
 def hero_preload():
     """Tells the browser to fetch the hero picture straight away, in the right size."""
     s = images["hero-art"]; w = s.get("widths") or []
@@ -71,7 +106,7 @@ def main():
     cars = json.loads((ROOT / "src/cars.json").read_text(encoding="utf-8"))
     car_items = [   # the car pictures are silver on white; the name is real text underneath
         '<li class="car"><figure class="car-photo">%s</figure><a class="car-link" href="#collect" data-popup aria-label="Get the firing order: %s"><svg class="dl" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2v8M4.5 6.8 8 10.3l3.5-3.5M2.5 13.5h11"/></svg><span>%s</span></a></li>'
-        % (picture(c["img"]), esc(c["name"]), esc(c["name"])) for c in cars]
+        % (picture(c["img"], early=True), esc(c["name"]), esc(c["name"])) for c in cars]
     # the last card: one orange line in the shape of the 911 (the same measured outline as the hero), to request the next car
     prof = json.loads((ROOT / "src/hero-profile.json").read_text(encoding="utf-8"))
     hs = prof["h_px"]; pw = (len(hs) - 1) * prof["step"]; top = max(hs)
@@ -132,7 +167,7 @@ def main():
     (DIST / "styles.css").write_text(minify_css((ROOT / "src" / "styles.css").read_text(encoding="utf-8")), encoding="utf-8")   # the readable file stays in src/; the site gets the small one
     for f in (ROOT / "fonts").glob("*"): shutil.copy(f, DIST / "fonts" / f.name)
     shutil.copy(ROOT / "tokens" / "28-11-2026-speedformer-tokens.css", DIST / "tokens" / "speedformer-tokens.css")
-    for f in (ROOT / "assets").glob("*.svg"): shutil.copy(f, DIST / "assets" / f.name)
+    for f in (ROOT / "assets").glob("*.svg"): (DIST / "assets" / f.name).write_text(slim_svg(f.read_text(encoding="utf-8")), encoding="utf-8")   # the masters in assets/ are never touched
     for f in (ROOT / "images").glob("*"):   # files only; subfolders (such as renders-placeholder) are not part of the site
         if f.is_file(): shutil.copy(f, DIST / "images" / f.name)
     (DIST / ".nojekyll").write_text("")
