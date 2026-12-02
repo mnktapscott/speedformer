@@ -96,8 +96,8 @@
   function scene2(c, S, p, al) {
     var i, bx = SX, by = 150, bh = 210, ink = al, lw = 1.5 / S;
     c.globalAlpha = al; c.strokeStyle = LINE; c.lineWidth = lw;
-    rectP(c, bx, by, SW, bh, easeIO(rng(p, 0, .22)));
-    var bores = rng(p, .08, .3), step = SW / COLS;
+    rectP(c, bx, by, SW, bh, 1);   // the block and its bores are already there; only the tool moves
+    var bores = 1, step = SW / COLS;
     c.strokeStyle = DIM2; c.lineWidth = 1 / S;
     for (i = 0; i < COLS; i++) { if (i === HI) continue; var a = rng(bores, i / COLS * .6, i / COLS * .6 + .4); if (a <= 0) continue; var x = bx + step * (i + .5); c.globalAlpha = al * a; c.beginPath(); c.moveTo(x, by + 6); c.lineTo(x, by + bh - 6); c.stroke(); }
     c.globalAlpha = al;
@@ -105,7 +105,7 @@
     // the highlighted bore (a pair of lines)
     c.strokeStyle = LINE; c.lineWidth = 1.2 / S; c.beginPath(); c.moveTo(x0 - 5, by + 6); c.lineTo(x0 - 5, by + bh); c.moveTo(x0 + 5, by + 6); c.lineTo(x0 + 5, by + bh); c.stroke();
     // the tool: the tip rises from below the block, then slides up the bore
-    var up1 = easeO(rng(p, .3, .5)), up2 = easeIO(rng(p, .5, .88)), tipY = 600 - (600 - (by + bh + 14)) * up1;
+    var up1 = easeO(rng(p, .04, .3)), up2 = easeIO(rng(p, .3, .85)), tipY = 600 - (600 - (by + bh + 14)) * up1;
     tipY = tipY - (by + bh + 14 - (by + 22)) * up2;
     var ROD = 250, kx = x0, ky = tipY + ROD;
     var lift = up2, pinLen = 52, pinTop = Math.min(by + 6, tipY - pinLen), pinH = tipY - pinTop;

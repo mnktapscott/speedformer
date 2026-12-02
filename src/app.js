@@ -243,6 +243,33 @@
   if (document.readyState === 'complete') setup(); else addEventListener('load', setup);
 })();
 
+/* The Vault on phones: each car slides on its own (see styles.css). Each row moves left by half its width, the length of
+   one full set of cars, then repeats; that distance is measured here and written into the row's own slide. */
+(function () {
+  var mq = window.matchMedia && matchMedia('(max-width: 800px)');
+  var sheet = null, rules = {};
+  function getSheet() {
+    if (sheet) return sheet;
+    for (var i = 0; i < document.styleSheets.length; i++) { var s = document.styleSheets[i]; if (s.href && s.href.indexOf('styles.css') > -1) { sheet = s; break; } }
+    return sheet;
+  }
+  function setup() {
+    if (!mq || !mq.matches || !document.documentElement.classList.contains('motion')) return;
+    var sh = getSheet(); if (!sh) return;
+    ['a', 'b', 'c'].forEach(function (k) {
+      var row = document.querySelector('.car-row-' + k); if (!row) return;
+      var shift = Math.round(row.scrollWidth / 2); if (!shift) return;
+      try {
+        if (rules[k] != null) { for (var i = sh.cssRules.length - 1; i >= 0; i--) if (sh.cssRules[i].name === 'sfCar-' + k) sh.deleteRule(i); }
+        rules[k] = sh.insertRule('@keyframes sfCar-' + k + ' { from { transform: translate3d(0,0,0); } to { transform: translate3d(-' + shift + 'px,0,0); } }', sh.cssRules.length);
+      } catch (e) {}
+    });
+  }
+  var t; function later() { clearTimeout(t); t = setTimeout(setup, 250); }
+  if (document.readyState === 'complete') setup(); else addEventListener('load', setup);
+  addEventListener('resize', later);
+})();
+
 /* The Vault's car pictures slide in sideways, so waiting for each one to reach the screen makes them pop in late.
    They are fetched together, in the background, at the visitor's first scroll: several screens before The Vault,
    but not on the opening screen, so the hero loads with nothing competing and a quick look costs no extra data. */

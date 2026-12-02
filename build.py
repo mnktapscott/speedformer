@@ -138,7 +138,11 @@ def main():
             for w in (a, b): out.append("<span>%s</span>%s" % (w, HOT if (k % 8) in hot else AST)); k += 1
         return "".join(out)
     wall = wall_row("FORM", "OBSESSION", set())
-    sizes = '<ul class="sizes">' + "".join('<li><p class="size-scale">%s</p><p class="size-dims">%s</p><p class="size-price"><span class="size-from">FROM</span> %s</p></li>' % (esc(z["scale"]), esc(z["dims"]), esc(z["price"])) for z in cfg.get("sizes", [])) + '</ul>'
+    # the price table: one column per size (scale and dimensions at the top), one row per material
+    szs, mats = cfg.get("sizes", []), cfg.get("materials", [])
+    head = '<tr><th scope="col" class="pt-corner"><span class="sr">Material</span></th>' + "".join('<th scope="col"><span class="size-scale">%s</span><span class="size-dims">%s</span></th>' % (esc(z["scale"].replace(" SCALE", "")), esc(z["dims"].replace(" mm", ""))) for z in szs) + '</tr>'
+    body = "".join('<tr><th scope="row" class="pt-mat">%s</th>%s</tr>' % (esc(m["name"]), "".join('<td>%s</td>' % esc(p) for p in m["prices"])) for m in mats)
+    sizes = '<table class="price-table"><caption class="sr">Prices by material and size. Sizes in millimetres.</caption><thead>%s</thead><tbody>%s</tbody></table>' % (head, body)
     ctx = {
         "wall": wall,
         "wallA": wall_row("FORM", "OBSESSION", {1, 6}), "wallB": wall_row("PURE SPEED", "UNCUT", {3}), "wallC": wall_row("FORM", "OBSESSION", {4, 7}), "wallD": wall_row("PURE SPEED", "UNCUT", {5}),

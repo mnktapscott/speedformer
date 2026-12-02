@@ -10,18 +10,21 @@
     "sizes":  [
                   {
                       "scale":  "1/24 SCALE",
-                      "dims":  "242 × 132 × 58 mm",
-                      "price":  "€249"
+                      "dims":  "242 × 132 × 58 mm"
                   },
                   {
                       "scale":  "1/18 SCALE",
-                      "dims":  "308 × 165 × 77 mm",
-                      "price":  "€349"
+                      "dims":  "308 × 165 × 77 mm"
                   },
                   {
                       "scale":  "1/12 SCALE",
-                      "dims":  "446 × 231 × 110 mm",
-                      "price":  "€499"
+                      "dims":  "446 × 231 × 110 mm"
                   }
-              ]
+              ],
+    "materials":  [
+                      { "name": "COMPOSITE", "prices": ["€249", "€349", "€499"] },
+                      { "name": "ALUMINIUM", "prices": ["€249", "€349", "€499"] },
+                      { "name": "COPPER", "prices": ["€849", "€1,199", "€3,499"] },
+                      { "name": "TITANIUM", "prices": ["€12,999", "€14,999", "€19,999"] }
+                  ]
 }
