@@ -1480,3 +1480,31 @@ html:not(.motion) .hero-img > picture img { filter: url(#hero-lift); }
 
 /* on a phone the titles stay put, lined up with the short bar beneath them (the sideways drift is for wide screens) */
 @media (max-width: 800px) { .motion .chapter-title { transform: none; will-change: auto; } }
+
+/* ---- PHONES: the iPhone in Concours, drawn to a real iPhone's proportions ----
+   every part scales with the phone's width (--pw), so a small phone is not all bezel and notch */
+@media (max-width: 800px) {
+  #concours .phone {
+    --pw: clamp(100px, 19.5svh, 170px);
+    width: var(--pw); aspect-ratio: 71.6 / 147.6;
+    padding: calc(var(--pw) * .032);
+    border-radius: calc(var(--pw) * .17);
+    border: 1px solid #3A3A3A; background: #161616;
+    transform: rotateZ(3deg);
+    container-type: inline-size;
+  }
+  /* the Dynamic Island */
+  #concours .phone::before { top: 6.5cqw; width: 30cqw; height: 8.6cqw; margin-left: -15cqw; border-radius: 6cqw; background: #000; }
+  /* the side buttons: action and volume on the left, power on the right */
+  #concours .phone::after { content: ""; position: absolute; left: -2px; top: 20cqw; width: 2px; height: 9cqw; background: #2A2A2A; border-radius: 1px; box-shadow: 0 15cqw 0 0 #2A2A2A, 0 27cqw 0 0 #2A2A2A, calc(var(--pw) + 1px) 22cqw 0 0 #2A2A2A; }
+  #concours .screen { border-radius: calc(var(--pw) * .138); position: relative; }
+  /* the home bar */
+  #concours .screen::after { content: ""; position: absolute; left: 50%; bottom: 2.4cqw; width: 34cqw; height: 1.4cqw; margin-left: -17cqw; border-radius: 1cqw; background: var(--sf-black); z-index: 2; }
+  #concours .p-top { padding: 19cqw 5cqw 3.5cqw; gap: 0; justify-content: center; }
+  #concours .p-logo { height: 8.5cqw; }
+  /* the posts fill the screen to the bottom edge in portrait tiles, as on a real feed */
+  #concours .p-grid { gap: 1px; grid-auto-rows: 1fr; align-content: stretch; }
+  #concours .p-grid > div { aspect-ratio: auto; min-height: 0; }
+  #concours .p-grid .car-tile img { width: 92%; }
+}
+@media (max-width: 800px) and (max-height: 700px) { #concours .phone { --pw: clamp(84px, 15svh, 140px); } }
